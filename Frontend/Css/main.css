@@ -1,11 +1,21 @@
 @font-face {
     font-family: Oilvare Base;
-    src: url(../fonts/Oilvare\ Base.ttf) format(truetype);
+    src: url(../fonts/Oilvare_Base.ttf) format(truetype);
 }
 
 @font-face {
     font-family: Roboto;
-    src: url('../fonts/Roboto-VariableFont_wdth,wght.ttf') format(truetype);
+    src: url(../fonts/Roboto_VariableFont_wdth\,wght.ttf) format(truetype);
+}
+
+@font-face {
+    font-family: Lato;
+    src: url(../fonts/Lato_Regular.ttf) format(truetype);
+}
+
+@font-face {
+    font-family: Quicksand;
+    src: url(../fonts/Quicksand_VariableFont_wght.ttf) format(truetype);
 }
 
 body:after {
@@ -14,13 +24,19 @@ body:after {
     height: 0;
     overflow: hidden;
     z-index: -1;
-    content: url(../images/Underserved\ communities.jpg), url(../images/Underserved\ populated\ areas.jpg), url(../images/Prevention.jpeg), url(../images/Virus.jpg), url(../images/)
+    content: url(../images/Covid.jpg), url(../images/ebola-victim.jpg), url(../images/Underserved_communities.jpg),
+             url(../images/Underserved_populated_areas.jpg), url(../images/Poor_communities.jpg), url(../images/pandemic_sufferings.jpg),
+             url(../images/Episim\ Africa\ demo\ 3\ w.map@4x.png)
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
@@ -30,7 +46,7 @@ body {
 
 
 body {
-    background-color: white;
+ background:linear-gradient(to right, #134d6a 0%, #fec76f 100%);
 }
 
 .header-main {
@@ -45,10 +61,11 @@ body {
 }
 .header-main-logo img {
     height: 100%;
-    transform: scale(2.0);
+    transform: scale(2.0); /* Try 1.2 to 1.5 */
     transform-origin: left center;
     cursor: pointer;
 }
+
 
 .header-main-nav {
     width: fit-content;
@@ -77,4 +94,95 @@ body {
     text-underline-offset: 8px;
     /* Controls how low the underline is */
     color: #c13584;
+}
+
+/* Hamburger style */
+.nav-toggle {
+  display: none;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  color: white;
+  padding: 0 20px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .header-main {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px 0;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .header-main-nav {
+    width: 100%;
+    display: none;
+  }
+
+  .header-main-nav.open {
+    display: block;
+  }
+
+  .header-main-nav ul {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 20px;
+    background-color: rgba(0, 0, 0, 0.9);
+  }
+
+  .header-main-nav ul li {
+    display: block;
+    padding: 15px 0;
+  }
+}
+@media (max-width: 768px) {
+  .header-main {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 1rem;
+    height: 60px;
+  }
+
+  .header-main-logo img {
+  height: 50px;           /* slightly larger than 40px */
+  transform: scale(1.3);  /* gentle zoom */
+  transform-origin: left center;
+}
+
+  .header-main-nav ul {
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.9);
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 100%;
+    padding: 1rem 0;
+    display: none;
+  }
+
+  .header-main-nav.open ul {
+    display: flex;
+  }
+
+  .header-main-nav ul li {
+    display: block;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .nav-toggle {
+    display: block;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+  }
 }
