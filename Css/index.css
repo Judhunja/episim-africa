@@ -1,13 +1,15 @@
 #particles-js {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100vh;
   background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7));
 }
 
-main {
+.hero-section {
   position: relative;
-  width: 100%;
+  width: 100vw;
   height: 100vh;
   background-image: url(../images/Covid.jpg);
   background-size: cover;
@@ -16,16 +18,17 @@ main {
   overflow: hidden;
 }
 
-.main-intro {
+
+.hero-intro {
   position: relative;
   width: fit-content;
-  padding: 70px 9vw 20px 9vw;
+  padding: 70px 9vw 10px 6vw;
 }
 
 
 
-.main-intro h1 {
-  margin-top: 100px;
+.hero-intro h1 {
+  margin-top: 30px;
   font-family: Oilvare Base;
   font-size: 80px;
   color: white;
@@ -38,7 +41,7 @@ h1:hover {
   color: #01758c;
 }
 
-.main-intro p {
+.hero-intro p {
   margin-top: 25px;
   font-family: Roboto;
   font-size: 25px;
@@ -48,7 +51,7 @@ h1:hover {
   cursor: pointer;
 }
 
-.main-intro a {
+.hero-intro a {
   margin-top: 40px;
   font-family: Roboto;
   font-size: 25px;
@@ -63,7 +66,7 @@ h1:hover {
   transition: all ease-in-out 0.5s;
 }
 
-.main-intro a:hover {
+.hero-intro a:hover {
   background-color: #114662;
   color: #c13584;
 }
@@ -88,19 +91,19 @@ h1:hover {
 }
 
 /* Apply animations */
-.main-intro h1 {
+.hero-intro h1 {
   animation:
     slideInLeft 0.6s ease-out forwards, /* was 1s */
     bounce 0.4s ease-out 0.8s forwards; /* was 0.6s with 1.2s delay */
 }
 
-.main-intro p {
+.hero-intro p {
   animation: slideInLeft 0.8s ease-out forwards; /* was 1.2s */
   animation-delay: 0.2s; /* was 0.3s */
   opacity: 0;
 }
 
-.main-intro a {
+.hero-intro a {
   animation: slideInLeft 1s ease-out forwards; /* was 1.4s */
   animation-delay: 0.4s; /* was 0.6s */
   opacity: 0;
@@ -527,7 +530,7 @@ h1:hover {
 
 .solution-card {
   position: relative;
-  background: white;
+  background: #061822;
   border-radius: 16px;
   padding: 1rem;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
@@ -999,16 +1002,16 @@ h1:hover {
 
 
 
-
-
-
 /* TEAM SECTION */
-.team-section {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+.team-section h2 {
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  padding: 20px 0;
+  font-family: Quicksand;
+  text-transform: uppercase;
 }
-
 
 .row {
   display: grid;
@@ -1031,7 +1034,7 @@ h1:hover {
   padding: 2em 1em;
   border-radius: 1.5em; /* rounded rectangle */
   color: #1f003b;
-  background-color: #ffffff;
+  background-color: #061822;
   transition: 0.3s;
   height: 100%;
   display: flex;
@@ -1043,7 +1046,7 @@ h1:hover {
 .card .img-container {
   width: 7em;
   height: 7em;
-  background-color: #a993ff;
+  background-color: #190076;
   padding: 0.5em;
   border-radius: 50%;
   margin-bottom: 1.5em;
@@ -1061,6 +1064,7 @@ h1:hover {
   font-weight: 600;
   margin-bottom: 0.2em;
   font-family: Roboto;
+  color: #ffffff;
 }
 
 .card p {
@@ -1068,7 +1072,9 @@ h1:hover {
   text-transform: uppercase;
   margin: 0.5em 0 1.5em 0;
   letter-spacing: 1.5px;
-  font-family: Roboto;
+  font-family: Quicksand;
+  color: #ffffff;
+  
 }
 
 .icons {
@@ -1077,6 +1083,7 @@ h1:hover {
   display: flex;
   justify-content: space-around;
   margin-top: auto; 
+  color: #ffffff;
 }
 
 
@@ -1092,7 +1099,7 @@ h1:hover {
 }
 
 .card:hover {
-  background: linear-gradient(#6045ea, #8567f7);
+  background: linear-gradient(to bottom, #190076 0%, #3b24a1 50%, #6c5ce7 100%);
   color: #ffffff;
 }
 
@@ -1100,15 +1107,6 @@ h1:hover {
   transform: scale(1.1);
 }
 
-/* Heading */
-.row h2 {
-  width: 100%;
-  text-align: center;
-  font-size: 3em;
-  font-family: 'Oilvare Base';
-  color: #01758c;
-  
-}
 
 /* Responsive tweaks */
 @media screen and (min-width: 768px) {
