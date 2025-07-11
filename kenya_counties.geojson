@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "COUNTY_NAM": "Mombasa"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [39.666666, -4.016667],
+            [39.75, -4.016667],
+            [39.75, -4.166667],
+            [39.666666, -4.166667],
+            [39.666666, -4.016667]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "COUNTY_NAM": "Kwale"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [39.333333, -4.333333],
+            [39.5, -4.333333],
+            [39.5, -4.5],
+            [39.333333, -4.5],
+            [39.333333, -4.333333]
+          ]
+        ]
+      }
+    }
+  ]
+}

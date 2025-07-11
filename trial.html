@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COVID-19 ABM for Kenya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
+    />
+    <style>
+      #map {
+        height: 500px;
+        width: 100%;
+        border-radius: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .slider-container {
+        width: 100%;
+        margin-bottom: 1rem;
+      }
+      .slider-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.25rem;
+      }
+      input[type="range"] {
+        width: 100%;
+      }
+      #simulationCanvas {
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      }
+      .legend {
+        padding: 0.5rem;
+        background: white;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1),
+          0 1px 2px 0 rgba(0, 0, 0, 0.06);
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.25rem;
+      }
+      .legend-color {
+        width: 20px;
+        height: 20px;
+        margin-right: 0.5rem;
+        border-radius: 0.25rem;
+      }
+      .tooltip {
+        position: absolute;
+        padding: 0.5rem;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 0.25rem;
+        pointer-events: none;
+        font-size: 0.8rem;
+        z-index: 1000;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1),
+          0 1px 2px 0 rgba(0, 0, 0, 0.06);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+    <div class="container mx-auto px-4 py-8">
+      <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">
+          COVID-19 Agent-Based Model for Kenya
+        </h1>
+        <p class="text-gray-600 mb-4">
+          This model simulates the spread of COVID-19 in Kenya based on
+          realistic demographics, movement patterns, and disease transmission
+          dynamics.
+        </p>
+
+        <div class="grid grid-row-1 lg:grid-row-3 gap-6">
+          <div class="bg-gray-50 p-4 rounded-lg lg:col-span-2">
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">
+              Simulation Controls
+            </h2>
+
+            <div class="mb-6">
+              <div class="flex justify-between items-center mb-2">
+                <label
+                  for="populationSize"
+                  class="text-sm font-medium text-gray-700"
+                  >Population Size</label
+                >
+                <span id="populationSizeValue" class="text-sm text-gray-500"
+                  >1000</span
+                >
+              </div>
+              <input
+                type="range"
+                id="populationSize"
+                min="100"
+                max="5000"
+                value="1000"
+                step="100"
+                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+              />
+            </div>
+
+            <div class="mb-6">
+              <div class="flex justify-between items-center mb-2">
+                <label
+                  for="initialInfected"
+                  class="text-sm font-medium text-gray-700"
+                  >Initial Infected</label
+                >
+                <span id="initialInfectedValue" class="text-sm text-gray-500"
+                  >5</span
+                >
+              </div>
+              <input
+                type="range"
+                id="initialInfected"
+                min="1"
+                max="50"
+                value="5"
+                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+              />
+            </div>
+
+            <div class="mb-6">
+              <div class="flex justify-between items-center mb-2">
+                <label
+                  for="transmissionRate"
+                  class="text-sm font-medium text-gray-700"
+                  >Transmission Rate</label
+                >
+                <span id="transmissionRateValue" class="text-sm text-gray-500"
+                  >0.3</span
+                >
+              </div>
+              <input
+                type="range"
+                id="transmissionRate"
+                min="0.1"
+                max="0.8"
+                value="0.3"
+                step="0.05"
+                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+              />
+            </div>
+
+            <div class="mb-6">
+              <div class="flex justify-between items-center mb-2">
+                <label
+                  for="recoveryTime"
+                  class="text-sm font-medium text-gray-700"
+                  >Average Recovery Time (days)</label
+                >
+                <span id="recoveryTimeValue" class="text-sm text-gray-500"
+                  >14</span
+                >
+              </div>
+              <input
+                type="range"
+                id="recoveryTime"
+                min="5"
+                max="30"
+                value="14"
+                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+              />
+            </div>
+
+            <div class="mb-6">
+              <div class="flex justify-between items-center mb-2">
+                <label for="mobility" class="text-sm font-medium text-gray-700"
+                  >Population Mobility</label
+                >
+                <span id="mobilityValue" class="text-sm text-gray-500"
+                  >0.5</span
+                >
+              </div>
+              <input
+                type="range"
+                id="mobility"
+                min="0.1"
+                max="1"
+                value="0.5"
+                step="0.1"
+                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+              />
+            </div>
+
+            <div class="mb-6">
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Intervention Strategies</label
+              >
+              <div class="space-y-2">
+                <div class="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="socialDistancing"
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  />
+                  <label
+                    for="socialDistancing"
+                    class="ml-2 block text-sm text-gray-700"
+                    >Social Distancing</label
+                  >
+                </div>
+                <div class="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="maskWearing"
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  />
+                  <label
+                    for="maskWearing"
+                    class="ml-2 block text-sm text-gray-700"
+                    >Mask Wearing</label
+                  >
+                </div>
+                <div class="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="lockdown"
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  />
+                  <label for="lockdown" class="ml-2 block text-sm text-gray-700"
+                    >Lockdown</label
+                  >
+                </div>
+                <div class="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="vaccination"
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  />
+                  <label
+                    for="vaccination"
+                    class="ml-2 block text-sm text-gray-700"
+                    >Vaccination</label
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="flex space-x-4">
+              <button
+                id="startBtn"
+                class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md transition duration-300"
+              >
+                Start
+              </button>
+              <button
+                id="pauseBtn"
+                class="flex-1 bg-yellow-500 hover:bg-yellow-600 text-white py-2 px-4 rounded-md transition duration-300"
+              >
+                Pause
+              </button>
+              <button
+                id="resetBtn"
+                class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-md transition duration-300"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2">
+            <div id="map" class="mb-4"></div>
+            <div id="simulationContainer" class="relative">
+              <div
+                id="simulationCanvas"
+                class="bg-cover bg-center bg-no-repeat"
+              ></div>
+              <div id="tooltip" class="tooltip" style="display: none"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-4 rounded-lg shadow">
+            <h3 class="text-sm font-medium text-gray-500">Total Population</h3>
+            <p
+              id="totalPopulation"
+              class="text-2xl font-semibold text-gray-800"
+            >
+              1000
+            </p>
+          </div>
+          <div class="bg-white p-4 rounded-lg shadow">
+            <h3 class="text-sm font-medium text-gray-500">Susceptible</h3>
+            <p
+              id="susceptibleCount"
+              class="text-2xl font-semibold text-blue-600"
+            >
+              995
+            </p>
+          </div>
+          <div class="bg-white p-4 rounded-lg shadow">
+            <h3 class="text-sm font-medium text-gray-500">Infected</h3>
+            <p id="infectedCount" class="text-2xl font-semibold text-red-600">
+              5
+            </p>
+          </div>
+          <div class="bg-white p-4 rounded-lg shadow">
+            <h3 class="text-sm font-medium text-gray-500">Recovered</h3>
+            <p
+              id="recoveredCount"
+              class="text-2xl font-semibold text-green-600"
+            >
+              0
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <h2 class="text-xl font-semibold text-gray-700 mb-4">
+            Transmission Graph
+          </h2>
+          <div class="bg-white p-4 rounded-lg shadow">
+            <canvas id="transmissionChart" height="200"></canvas>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <div class="legend bg-white p-4 rounded-lg shadow">
+            <h3 class="text-sm font-medium text-gray-700 mb-2">Legend</h3>
+            <div class="legend-item">
+              <div class="legend-color bg-blue-500"></div>
+              <span class="text-sm">Susceptible</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color bg-red-500"></div>
+              <span class="text-sm">Infected</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color bg-green-500"></div>
+              <span class="text-sm">Recovered</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color bg-yellow-500"></div>
+              <span class="text-sm">Vaccinated</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color bg-purple-500"></div>
+              <span class="text-sm">Healthcare Worker</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color bg-gray-500"></div>
+              <span class="text-sm">Essential Worker</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      // Kenya population demographics (based on 2019 census)
+      const KENYA_DEMOGRAPHICS = {
+        ageDistribution: [
+          { min: 0, max: 4, percent: 14.3 },
+          { min: 5, max: 9, percent: 13.1 },
+          { min: 10, max: 14, percent: 12.1 },
+          { min: 15, max: 19, percent: 10.6 },
+          { min: 20, max: 24, percent: 9.1 },
+          { min: 25, max: 29, percent: 7.9 },
+          { min: 30, max: 34, percent: 6.7 },
+          { min: 35, max: 39, percent: 5.7 },
+          { min: 40, max: 44, percent: 4.7 },
+          { min: 45, max: 49, percent: 3.8 },
+          { min: 50, max: 54, percent: 3.1 },
+          { min: 55, max: 59, percent: 2.4 },
+          { min: 60, max: 64, percent: 1.9 },
+          { min: 65, max: 69, percent: 1.4 },
+          { min: 70, max: 74, percent: 1.0 },
+          { min: 75, max: 79, percent: 0.7 },
+          { min: 80, max: 84, percent: 0.4 },
+          { min: 85, max: 89, percent: 0.2 },
+          { min: 90, max: 94, percent: 0.1 },
+          { min: 95, max: 99, percent: 0.1 },
+          { min: 100, max: 104, percent: 0.0 },
+        ],
+        urbanRuralSplit: { urban: 27.8, rural: 72.2 },
+        householdSize: 3.9, // average household size
+        healthcareWorkers: 0.5, // % of population
+        essentialWorkers: 15, // % of population
+        comorbidities: {
+          hypertension: 24.5,
+          diabetes: 2.4,
+          hiv: 4.8,
+          tuberculosis: 0.5,
+        },
+      };
+
+      // Major Kenyan cities with approximate population weights
+      const KENYAN_CITIES = [
+        { name: "Nairobi", lat: -1.286389, lng: 36.817223, weight: 25 },
+        { name: "Mombasa", lat: -4.0435, lng: 39.6682, weight: 10 },
+        { name: "Kisumu", lat: -0.1022, lng: 34.7617, weight: 5 },
+        { name: "Nakuru", lat: -0.3031, lng: 36.08, weight: 5 },
+        { name: "Eldoret", lat: 0.5204, lng: 35.2699, weight: 4 },
+        { name: "Thika", lat: -1.0396, lng: 37.09, weight: 3 },
+        { name: "Malindi", lat: -3.2175, lng: 40.1191, weight: 2 },
+        { name: "Kitale", lat: 1.0167, lng: 35.0, weight: 2 },
+        { name: "Kakamega", lat: 0.2827, lng: 34.7519, weight: 2 },
+        { name: "Kisii", lat: -0.6814, lng: 34.7664, weight: 2 },
+      ];
+
+      // Kenyan counties with approximate weights
+      const KENYAN_COUNTIES = [
+        { name: "Nairobi", weight: 25 },
+        { name: "Kiambu", weight: 10 },
+        { name: "Nakuru", weight: 8 },
+        { name: "Kakamega", weight: 7 },
+        { name: "Bungoma", weight: 6 },
+        { name: "Meru", weight: 6 },
+        { name: "Kilifi", weight: 6 },
+        { name: "Mombasa", weight: 6 },
+        { name: "Kisumu", weight: 5 },
+        { name: "Machakos", weight: 5 },
+        { name: "Uasin Gishu", weight: 5 },
+        { name: "Kisii", weight: 5 },
+        { name: "Kitui", weight: 4 },
+        { name: "Kericho", weight: 4 },
+        { name: "Nyeri", weight: 4 },
+        { name: "Homa Bay", weight: 4 },
+        { name: "Busia", weight: 4 },
+        { name: "Migori", weight: 4 },
+        { name: "Trans Nzoia", weight: 4 },
+        { name: "Narok", weight: 4 },
+        { name: "Murang'a", weight: 4 },
+        { name: "Makueni", weight: 4 },
+        { name: "Nyandarua", weight: 3 },
+        { name: "Bomet", weight: 3 },
+        { name: "Laikipia", weight: 3 },
+        { name: "Embu", weight: 3 },
+        { name: "Nandi", weight: 3 },
+        { name: "Vihiga", weight: 3 },
+        { name: "Taita Taveta", weight: 3 },
+        { name: "Garissa", weight: 3 },
+        { name: "Kwale", weight: 3 },
+        { name: "Siaya", weight: 3 },
+        { name: "Kirinyaga", weight: 3 },
+        { name: "Nyamira", weight: 3 },
+        { name: "West Pokot", weight: 2 },
+        { name: "Samburu", weight: 2 },
+        { name: "Tana River", weight: 2 },
+        { name: "Lamu", weight: 2 },
+        { name: "Isiolo", weight: 2 },
+        { name: "Marsabit", weight: 2 },
+        { name: "Wajir", weight: 2 },
+        { name: "Mandera", weight: 2 },
+        { name: "Turkana", weight: 2 },
+        { name: "Elgeyo-Marakwet", weight: 2 },
+        { name: "Baringo", weight: 2 },
+        { name: "Tharaka-Nithi", weight: 2 },
+      ];
+
+      // Agent class representing individuals in the simulation
+      class Agent {
+        constructor(
+          id,
+          x,
+          y,
+          age,
+          isHealthcareWorker,
+          isEssentialWorker,
+          county,
+          isUrban
+        ) {
+          this.id = id;
+          this.x = x;
+          this.y = y;
+          this.age = age;
+          this.isHealthcareWorker = isHealthcareWorker;
+          this.isEssentialWorker = isEssentialWorker;
+          this.county = county;
+          this.isUrban = isUrban;
+          this.status = "susceptible"; // 'susceptible', 'infected', 'recovered', 'vaccinated'
+          this.daysInfected = 0;
+          this.recoveryTime = 0;
+          this.household = null;
+          this.workplace = null;
+          this.destination = null;
+          this.movementPattern = this.determineMovementPattern();
+          this.comorbidities = this.determineComorbidities();
+          this.infectionSeverity = this.determineInfectionSeverity();
+          this.isSocialDistancing = false;
+          this.isWearingMask = false;
+          this.isVaccinated = false;
+          this.dailyContacts = this.calculateDailyContacts();
+          this.homeLocation = { x: x, y: y };
+          this.velocity = { x: 0, y: 0 };
+          this.target = { x: x, y: y };
+          this.speed = this.calculateSpeed();
+          this.color = this.determineColor();
+        }
+
+        determineMovementPattern() {
+          // Different movement patterns based on age, occupation, and location
+          if (this.isHealthcareWorker) return "high_mobility";
+          if (this.isEssentialWorker) return "medium_mobility";
+          if (this.age < 18) return "low_mobility"; // school children
+          if (this.age >= 65) return "very_low_mobility"; // elderly
+          if (this.isUrban) return "medium_mobility";
+          return "low_mobility"; // rural adults
+        }
+
+        determineComorbidities() {
+          // Assign comorbidities based on age and Kenyan demographics
+          const comorbidities = [];
+          if (
+            this.age >= 40 &&
+            Math.random() < KENYA_DEMOGRAPHICS.comorbidities.hypertension / 100
+          ) {
+            comorbidities.push("hypertension");
+          }
+          if (
+            this.age >= 30 &&
+            Math.random() < KENYA_DEMOGRAPHICS.comorbidities.diabetes / 100
+          ) {
+            comorbidities.push("diabetes");
+          }
+          if (
+            this.age >= 15 &&
+            this.age <= 49 &&
+            Math.random() < KENYA_DEMOGRAPHICS.comorbidities.hiv / 100
+          ) {
+            comorbidities.push("hiv");
+          }
+          if (
+            Math.random() <
+            KENYA_DEMOGRAPHICS.comorbidities.tuberculosis / 100
+          ) {
+            comorbidities.push("tuberculosis");
+          }
+          return comorbidities;
+        }
+
+        determineInfectionSeverity() {
+          // Determine potential severity based on age and comorbidities
+          let severity = "moderate"; // default
+
+          if (this.age < 10) severity = "mild";
+          else if (this.age >= 60 || this.comorbidities.length > 0)
+            severity = "severe";
+
+          return severity;
+        }
+
+        calculateDailyContacts() {
+          // Estimate daily contacts based on movement pattern and urban/rural
+          let baseContacts;
+
+          switch (this.movementPattern) {
+            case "high_mobility":
+              baseContacts = this.isUrban ? 20 : 15;
+              break;
+            case "medium_mobility":
+              baseContacts = this.isUrban ? 15 : 10;
+              break;
+            case "low_mobility":
+              baseContacts = this.isUrban ? 10 : 8;
+              break;
+            case "very_low_mobility":
+              baseContacts = this.isUrban ? 5 : 3;
+              break;
+            default:
+              baseContacts = 10;
+          }
+
+          // Adjust for household size
+          baseContacts += Math.floor(KENYA_DEMOGRAPHICS.householdSize * 0.5);
+
+          return baseContacts;
+        }
+
+        calculateSpeed() {
+          // Different speeds based on movement pattern
+          switch (this.movementPattern) {
+            case "high_mobility":
+              return 2.5;
+            case "medium_mobility":
+              return 1.8;
+            case "low_mobility":
+              return 1.2;
+            case "very_low_mobility":
+              return 0.8;
+            default:
+              return 1.0;
+          }
+        }
+
+        determineColor() {
+          if (this.status === "infected") return "#EF4444"; // red
+          if (this.status === "recovered") return "#10B981"; // green
+          if (this.status === "vaccinated") return "#F59E0B"; // yellow
+          if (this.isHealthcareWorker) return "#8B5CF6"; // purple
+          if (this.isEssentialWorker) return "#6B7280"; // gray
+          return "#3B82F6"; // blue (susceptible)
+        }
+
+        update(agents, interventionParams) {
+          // Update infection status
+          if (this.status === "infected") {
+            this.daysInfected++;
+            if (this.daysInfected >= this.recoveryTime) {
+              this.status = "recovered";
+              this.color = this.determineColor();
+            }
+          }
+
+          // Apply interventions
+          this.applyInterventions(interventionParams);
+
+          // Movement logic
+          this.move();
+
+          // Infection spread logic
+          if (this.status === "infected") {
+            this.spreadInfection(agents, interventionParams);
+          }
+        }
+
+        applyInterventions(interventionParams) {
+          this.isSocialDistancing = interventionParams.socialDistancing;
+          this.isWearingMask = interventionParams.maskWearing;
+          this.isVaccinated =
+            interventionParams.vaccination && Math.random() < 0.6; // 60% vaccine uptake
+
+          if (this.isVaccinated && this.status === "susceptible") {
+            this.status = "vaccinated";
+            this.color = this.determineColor();
+          }
+
+          if (interventionParams.lockdown) {
+            // Essential workers can still move, others stay home more
+            if (!this.isEssentialWorker && !this.isHealthcareWorker) {
+              this.speed *= 0.3; // reduce movement speed
+              this.dailyContacts = Math.max(3, this.dailyContacts * 0.3); // reduce contacts
+            }
+          } else {
+            // Reset to normal speed if not in lockdown
+            this.speed = this.calculateSpeed();
+            this.dailyContacts = this.calculateDailyContacts();
+          }
+
+          if (this.isSocialDistancing) {
+            this.dailyContacts *= 0.5; // reduce contacts by 50%
+          }
+        }
+
+        move() {
+          // Simple movement logic - can be enhanced with pathfinding
+          const dx = this.target.x - this.x;
+          const dy = this.target.y - this.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 5) {
+            // Reached target, choose new target
+            if (Math.random() < 0.05) {
+              // 5% chance to change target
+              this.chooseNewTarget();
+            }
+          } else {
+            // Move toward target
+            this.velocity.x = (dx / distance) * this.speed;
+            this.velocity.y = (dy / distance) * this.speed;
+
+            this.x += this.velocity.x;
+            this.y += this.velocity.y;
+          }
+
+          // Boundary checking
+          this.x = Math.max(0, Math.min(width, this.x));
+          this.y = Math.max(0, Math.min(height, this.y));
+        }
+
+        chooseNewTarget() {
+          // Different movement patterns based on agent type
+          if (this.isHealthcareWorker) {
+            // Healthcare workers move between home and hospital
+            if (this.target === this.homeLocation) {
+              this.target = this.workplace || { x: width / 2, y: height / 2 }; // hospital location
+            } else {
+              this.target = this.homeLocation;
+            }
+          }
+          if (this.isEssentialWorker) {
+            // Essential workers move between home and work
+            if (this.target === this.homeLocation) {
+              this.target = this.workplace || {
+                x: width * 0.6,
+                y: height * 0.6,
+              };
+            } else {
+              this.target = this.homeLocation;
+            }
+          } else if (this.age < 18 && Math.random() < 0.3) {
+            // Children sometimes go to school
+            this.target = { x: width * 0.4, y: height * 0.4 }; // school location
+          } else {
+            // General population movement - local wandering
+            const wanderDistance = this.isUrban ? 100 : 50;
+            this.target = {
+              x: this.homeLocation.x + (Math.random() * 2 - 1) * wanderDistance,
+              y: this.homeLocation.y + (Math.random() * 2 - 1) * wanderDistance,
+            };
+          }
+        }
+
+        spreadInfection(agents, interventionParams) {
+          // Find nearby agents
+          const nearbyAgents = agents.filter((a) => {
+            if (a.id === this.id || a.status !== "susceptible") return false;
+
+            const dx = a.x - this.x;
+            const dy = a.y - this.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            return distance < 15; // infection radius
+          });
+
+          // Infect some of them based on transmission rate and interventions
+          nearbyAgents.forEach((a) => {
+            if (
+              Math.random() <
+              this.getTransmissionProbability(a, interventionParams)
+            ) {
+              a.infect(this.recoveryTime);
+            }
+          });
+        }
+
+        getTransmissionProbability(targetAgent, interventionParams) {
+          let probability = parseFloat(
+            document.getElementById("transmissionRate").value
+          );
+
+          // Reduce probability based on interventions
+          if (this.isWearingMask || targetAgent.isWearingMask) {
+            probability *= 0.5; // masks reduce transmission by 50%
+          }
+          if (this.isSocialDistancing || targetAgent.isSocialDistancing) {
+            probability *= 0.7; // social distancing reduces transmission
+          }
+          if (targetAgent.isVaccinated) {
+            probability *= 0.3; // vaccines reduce susceptibility
+          }
+
+          return probability;
+        }
+
+        infect(recoveryTime) {
+          if (this.status === "susceptible" && !this.isVaccinated) {
+            this.status = "infected";
+            this.color = this.determineColor();
+            this.daysInfected = 0;
+            this.recoveryTime = recoveryTime * (1 + Math.random() * 0.5); // some variation
+
+            // More severe cases might have longer recovery
+            if (this.infectionSeverity === "severe") {
+              this.recoveryTime *= 1.5;
+            }
+          }
+        }
+
+        draw() {
+          fill(this.color);
+          noStroke();
+          ellipse(this.x, this.y, 8, 8);
+        }
+      }
+
+      // Simulation class to manage the overall model
+      class Simulation {
+        constructor() {
+          this.agents = [];
+          this.isRunning = false;
+          this.day = 0;
+          this.history = [];
+          this.chart = null;
+          this.map = null;
+          this.kenyaLayer = null;
+          this.initializeMap();
+          this.initializeControls();
+          this.setupChart();
+        }
+
+        initializeMap() {
+          this.map = L.map("map").setView([0.0236, 37.9062], 6);
+          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution:
+              '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+          }).addTo(this.map);
+
+          // Add Kenya outline (simplified)
+          this.kenyaLayer = L.geoJSON().addTo(this.map);
+          fetch(
+            "https://raw.githubusercontent.com/CodeForAfrica/kenya-counties-geojson/master/kenya-counties.geojson"
+          )
+            .then((response) => response.json())
+            .then((data) => {
+              this.kenyaLayer.addData(data);
+              this.map.fitBounds(this.kenyaLayer.getBounds());
+            });
+        }
+
+        initializeControls() {
+          // Slider value displays
+          document
+            .getElementById("populationSize")
+            .addEventListener("input", (e) => {
+              document.getElementById("populationSizeValue").textContent =
+                e.target.value;
+            });
+
+          document
+            .getElementById("initialInfected")
+            .addEventListener("input", (e) => {
+              document.getElementById("initialInfectedValue").textContent =
+                e.target.value;
+            });
+
+          document
+            .getElementById("transmissionRate")
+            .addEventListener("input", (e) => {
+              document.getElementById("transmissionRateValue").textContent =
+                e.target.value;
+            });
+
+          document
+            .getElementById("recoveryTime")
+            .addEventListener("input", (e) => {
+              document.getElementById("recoveryTimeValue").textContent =
+                e.target.value;
+            });
+
+          document.getElementById("mobility").addEventListener("input", (e) => {
+            document.getElementById("mobilityValue").textContent =
+              e.target.value;
+          });
+
+          // Button controls
+          document.getElementById("startBtn").addEventListener("click", () => {
+            if (!this.isRunning) {
+              this.isRunning = true;
+              loop(); // Loop Function call the draw function to update the simulation and draw on the canvas
+            }
+          });
+
+          document.getElementById("pauseBtn").addEventListener("click", () => {
+            this.isRunning = false;
+            noLoop();
+          });
+
+          document.getElementById("resetBtn").addEventListener("click", () => {
+            this.reset();
+          });
+        }
+
+        setupChart() {
+          const ctx = document
+            .getElementById("transmissionChart")
+            .getContext("2d");
+          this.chart = new Chart(ctx, {
+            type: "line",
+            data: {
+              labels: [],
+              datasets: [
+                {
+                  label: "Susceptible",
+                  data: [],
+                  borderColor: "#3B82F6",
+                  backgroundColor: "rgba(59, 130, 246, 0.1)",
+                  tension: 0.1,
+                  fill: true,
+                },
+                {
+                  label: "Infected",
+                  data: [],
+                  borderColor: "#EF4444",
+                  backgroundColor: "rgba(239, 68, 68, 0.1)",
+                  tension: 0.1,
+                  fill: true,
+                },
+                {
+                  label: "Recovered",
+                  data: [],
+                  borderColor: "#10B981",
+                  backgroundColor: "rgba(16, 185, 129, 0.1)",
+                  tension: 0.1,
+                  fill: true,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              plugins: {
+                legend: {
+                  position: "top",
+                },
+                tooltip: {
+                  mode: "index",
+                  intersect: false,
+                },
+              },
+              scales: {
+                x: {
+                  title: {
+                    display: true,
+                    text: "Days",
+                  },
+                },
+                y: {
+                  title: {
+                    display: true,
+                    text: "Number of People",
+                  },
+                  min: 0,
+                },
+              },
+            },
+          });
+        }
+
+        updateChart() {
+          if (this.history.length === 0) return;
+
+          const labels = Array.from(
+            { length: this.history.length },
+            (_, i) => i + 1
+          );
+          const susceptibleData = this.history.map((day) => day.susceptible);
+          const infectedData = this.history.map((day) => day.infected);
+          const recoveredData = this.history.map((day) => day.recovered);
+
+          this.chart.data.labels = labels;
+          this.chart.data.datasets[0].data = susceptibleData;
+          this.chart.data.datasets[1].data = infectedData;
+          this.chart.data.datasets[2].data = recoveredData;
+          this.chart.update();
+        }
+
+        initializePopulation() {
+          const populationSize = parseInt(
+            document.getElementById("populationSize").value
+          );
+          const initialInfected = parseInt(
+            document.getElementById("initialInfected").value
+          );
+
+          this.agents = [];
+
+          // Create households first to simulate family units
+          const householdCount = Math.ceil(
+            populationSize / KENYA_DEMOGRAPHICS.householdSize
+          );
+          const households = [];
+
+          for (let i = 0; i < householdCount; i++) {
+            // Distribute households across Kenya with higher density in urban areas
+            const isUrban =
+              Math.random() < KENYA_DEMOGRAPHICS.urbanRuralSplit.urban / 100;
+            let x, y;
+
+            if (isUrban) {
+              // Urban households clustered around cities
+              x = width * 0.4 + Math.random() * width * 0.2; // cluster in center
+              y = height * 0.4 + Math.random() * height * 0.2;
+            } else {
+              // Rural households more spread out
+              x = Math.random() * width;
+              y = Math.random() * height;
+            }
+
+            households.push({
+              location: { x, y },
+              isUrban,
+              county: this.weightedRandom(KENYAN_COUNTIES).name,
+            });
+          }
+
+          // Create agents within households
+          let agentId = 0;
+          for (const household of households) {
+            const householdSize = Math.min(
+              Math.floor(
+                KENYA_DEMOGRAPHICS.householdSize * (0.8 + Math.random() * 0.4)
+              ), // some variation
+              populationSize - this.agents.length
+            );
+
+            for (let i = 0; i < householdSize; i++) {
+              const age = this.generateAge();
+              const isHealthcareWorker =
+                Math.random() < KENYA_DEMOGRAPHICS.healthcareWorkers / 100;
+              const isEssentialWorker =
+                !isHealthcareWorker &&
+                Math.random() < KENYA_DEMOGRAPHICS.essentialWorkers / 100;
+
+              // Position with slight variation around household location
+              const x = household.location.x + (Math.random() * 20 - 10);
+              const y = household.location.y + (Math.random() * 20 - 10);
+
+              const agent = new Agent(
+                agentId++,
+                x,
+                y,
+                age,
+                isHealthcareWorker,
+                isEssentialWorker,
+                household.county,
+                household.isUrban
+              );
+
+              agent.homeLocation = {
+                x: household.location.x,
+                y: household.location.y,
+              };
+
+              // Assign workplace for workers
+              if (isHealthcareWorker || isEssentialWorker) {
+                agent.workplace = {
+                  x: household.location.x + (Math.random() * 100 - 50),
+                  y: household.location.y + (Math.random() * 100 - 50),
+                };
+              }
+
+              this.agents.push(agent);
+            }
+          }
+
+          // Infect initial agents
+          for (let i = 0; i < initialInfected; i++) {
+            const idx = Math.floor(Math.random() * this.agents.length);
+            this.agents[idx].infect(
+              parseInt(document.getElementById("recoveryTime").value)
+            );
+          }
+
+          // Update stats
+          this.updateStats();
+          this.day = 0;
+          this.history = [];
+        }
+
+        weightedRandom(items) {
+          const totalWeight = items.reduce((sum, item) => sum + item.weight, 0);
+          let random = Math.random() * totalWeight;
+
+          for (const item of items) {
+            if (random < item.weight) return item;
+            random -= item.weight;
+          }
+
+          return items[0]; // fallback
+        }
+
+        generateAge() {
+          // Generate age based on Kenyan demographics
+          const random = Math.random() * 100;
+          let cumulative = 0;
+
+          for (const group of KENYA_DEMOGRAPHICS.ageDistribution) {
+            cumulative += group.percent;
+            if (random <= cumulative) {
+              return (
+                group.min +
+                Math.floor(Math.random() * (group.max - group.min + 1))
+              );
+            }
+          }
+
+          return 30; // fallback
+        }
+
+        update() {
+          if (!this.isRunning) return;
+
+          this.day++;
+
+          // Get current intervention parameters
+          const interventionParams = {
+            socialDistancing:
+              document.getElementById("socialDistancing").checked,
+            maskWearing: document.getElementById("maskWearing").checked,
+            lockdown: document.getElementById("lockdown").checked,
+            vaccination: document.getElementById("vaccination").checked,
+          };
+
+          // Update all agents
+          for (const agent of this.agents) {
+            agent.update(this.agents, interventionParams);
+          }
+
+          // Update stats and history
+          this.updateStats();
+
+          // Record history every day
+          const counts = this.getStatusCounts();
+          this.history.push(counts);
+
+          // Update chart periodically
+          if (this.day % 5 === 0 || this.day === 1) {
+            this.updateChart();
+          }
+        }
+
+        updateStats() {
+          const counts = this.getStatusCounts();
+
+          document.getElementById("totalPopulation").textContent =
+            this.agents.length;
+          document.getElementById("susceptibleCount").textContent =
+            counts.susceptible;
+          document.getElementById("infectedCount").textContent =
+            counts.infected;
+          document.getElementById("recoveredCount").textContent =
+            counts.recovered;
+        }
+
+        getStatusCounts() {
+          let susceptible = 0;
+          let infected = 0;
+          let recovered = 0;
+
+          for (const agent of this.agents) {
+            if (agent.status === "susceptible") susceptible++;
+            else if (agent.status === "infected") infected++;
+            else if (
+              agent.status === "recovered" ||
+              agent.status === "vaccinated"
+            )
+              recovered++;
+          }
+
+          return { susceptible, infected, recovered };
+        }
+
+        draw() {
+          background(img);
+
+          // Draw agents
+          for (const agent of this.agents) {
+            agent.draw();
+          }
+
+          // Draw stats
+          fill(0);
+          textSize(16);
+          text(`Day: ${this.day}`, 20, 30);
+
+          const counts = this.getStatusCounts();
+          text(`Susceptible: ${counts.susceptible}`, 20, 50);
+          text(`Infected: ${counts.infected}`, 20, 70);
+          text(`Recovered: ${counts.recovered}`, 20, 90);
+        }
+
+        reset() {
+          this.isRunning = false;
+          noLoop();
+          this.initializePopulation();
+          this.history = [];
+          this.day = 0;
+          this.updateChart();
+          redraw();
+        }
+      }
+
+      // p5.js setup
+      let simulation;
+      let width, height;
+      let img;
+
+      function preload() {
+        img = loadImage("./Kenya.png");
+      }
+
+      function setup() {
+        width = document.getElementById("simulationContainer").offsetWidth;
+        height = 500;
+
+        const canvas = createCanvas(width, height);
+        canvas.parent("simulationCanvas");
+
+        simulation = new Simulation();
+        simulation.initializePopulation();
+
+        noLoop(); // Start paused
+      }
+
+      function draw() {
+        simulation.update();
+        simulation.draw();
+      }
+
+      function mouseMoved() {
+        // Show tooltip with agent info when hovering
+        const tooltip = document.getElementById("tooltip");
+        let showTooltip = false;
+
+        for (const agent of simulation.agents) {
+          const d = dist(mouseX, mouseY, agent.x, agent.y);
+          if (d < 10) {
+            tooltip.style.display = "block";
+            tooltip.style.left = `${mouseX + 15}px`;
+            tooltip.style.top = `${mouseY + 15}px`;
+
+            let statusText =
+              agent.status.charAt(0).toUpperCase() + agent.status.slice(1);
+            if (agent.isVaccinated && agent.status !== "vaccinated") {
+              statusText += " (Vaccinated)";
+            }
+
+            tooltip.innerHTML = `
+                        <div class="font-semibold">Agent #${agent.id}</div>
+                        <div>Status: <span class="font-medium" style="color: ${
+                          agent.color
+                        }">${statusText}</span></div>
+                        <div>Age: ${agent.age}</div>
+                        <div>Location: ${agent.county} (${
+              agent.isUrban ? "Urban" : "Rural"
+            })</div>
+                        <div>Comorbidities: ${
+                          agent.comorbidities.join(", ") || "None"
+                        }</div>
+                        <div>Daily Contacts: ~${agent.dailyContacts}</div>
+                    `;
+
+            showTooltip = true;
+            break;
+          }
+        }
+
+        if (!showTooltip) {
+          tooltip.style.display = "none";
+        }
+      }
+    </script>
+  </body>
+</html>
