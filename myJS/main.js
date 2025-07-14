@@ -1,3 +1,4 @@
+
 // Accordion toggle
 document.querySelectorAll(".accordion-header").forEach(button => {
   button.addEventListener("click", () => {

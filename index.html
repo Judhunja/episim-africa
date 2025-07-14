@@ -4,7 +4,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Practice</title>
+  <meta name="description" content="EpiSim Africa helps underserved communities respond to pandemics with localized simulation and real-time data tools.">
+
+  <title>EpiSim Africa</title>
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+  <!-- Preload hero background -->
+  <link rel="preload" as="image" href="images/Covid.webp" type="image/webp">
+
+  <!-- Preload slider images -->
+  <link rel="preload" as="image" href="images/ebola-victim.webp" type="image/webp">
+  <link rel="preload" as="image" href="images/pandemic_sufferings.webp" type="image/webp">
+  <link rel="preload" as="image" href="images/slums.jpeg" type="image/webp">
+  <link rel="preload" as="image" href="images/Africa_pandemic.jpeg" type="image/webp">
+
+  <!-- Preload logo used in both header & footer -->
+  <link rel="preload" as="image" href="images/Episim Africa demo 3 w.map@4x.png" type="image/png">
+
+  <!-- Optional preload for partner logos if they stutter -->
+  <link rel="preload" as="image" href="images/JKUAT logo.png" type="image/png">
+  <link rel="preload" as="image" href="images/JHUB Africa logo.png" type="image/png">
   <!--AOS library-->
   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
@@ -27,21 +46,28 @@
   <header class="header-main">
     <div class="header-main-logo">
       <a href="index.html">
-        <img src="images/Episim Africa demo 3 w.map@4x.png" alt="EpiSim logo">
+        <img src="images/Episim Africa demo 3 w.map@4x.png" width="60px" height="60px" alt="EpiSim logo">
       </a>
     </div>
-
-    <nav class="header-main-nav" id="mainNav">
-      <ul>
-        <li><a href="#home">HOME</a></li>
-        <li><a href="#">ABOUT US</a></li>
-        <li><a href="#FAQs">FAQs</a></li>
-        <li><a href="#team">TEAM</a></li>
-      </ul>
+  
+    <nav class="header-main-nav">
+      <input type="checkbox" id="sidebar-active">
+      <!--Menu icon stays on header and rotates into close icon -->
+      <label for="sidebar-active" class="menu-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+  
+      <div class="links-container">
+        <ul>
+          <li><a href="#home">HOME</a></li>
+          <li><a href="#about">ABOUT US</a></li>
+          <li><a href="#FAQs">FAQs</a></li>
+          <li><a href="#team">TEAM</a></li>
+        </ul>
+      </div>
     </nav>
-
-    <button class="nav-toggle" id="navToggle">☰</button>
-    <!-- Hamburger -->
   </header>
 
   <main>
@@ -51,11 +77,11 @@
       <div id="particles-js"></div>
       <div class="hero-intro">
         <h1>EpiSim<br>Africa</h1>
-        <p><span style="font-weight: bold;">An Agent-Based disease Modeling system</span> designed
+        <p>An Agent-Based disease Modeling system designed
           <br>to enhance preparedness <br>and localized pandemic response strategies <br>in underserved
           communities.
         </p>
-        <a href="#">ABOUT US</a>
+        <a href="#">About us</a>
       </div>
 
 
@@ -67,235 +93,165 @@
 
     <section class="intro-section">
       <div class="top-line"></div>
-      <h2>Welcome to EpiSim Africa</h2>
+      <p class="intro-p" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">Welcome to...</p>
+      <h2 data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">EpiSim Africa</h2>
       <div class="intro-layout">
         <div class="intro-section-left">
           <p>Our Mission</p>
           <dotlottie-player src="https://lottie.host/5b6ca599-eb55-4039-828a-97b4898c6f07/1PJsb6QpYV.lottie"
-            background="transparent" speed="1.2" style="width: 50px; height: 100px;" loop autoplay></dotlottie-player>
+            background="transparent" speed="1.2" class="lottie-animation" loop autoplay></dotlottie-player>
         </div>
-        <div class="intro-section-right">
+        <div class="intro-section-right split-text">
           <p>
-            EpiSim Africa is a localized pandemic simulation and response platform designed specifically for
-            underserved African communities. <br><br>
-            Our mission is to transform how these communities prepare for, detect, and respond to disease
+            Our mission is to transform how Underserved African Communities prepare for, detect, and respond to disease
             outbreaks — by leveraging real-time insights, local data, and community-centered design. <br><br>
             We aim to empower African regions with digital tools that are not only localized but also enable
             faster and smarter pandemic responses — especially in areas often overlooked by mainstream global
             systems.
           </p>
         </div>
+
       </div>
     </section>
 
 
-
-
-
-
-
-    <!--Problem section-->
-    <div class="top-line"></div>
-
-    <!-- Wrapper that holds both the text box and carousel -->
-    <div class="carousel-wrapper">
-
-      <!-- TEXT BOX on the left -->
-      <div class="carousel-text-box">
-        <h2>The Problem We're Solving</h2>
-        <p>
-          Underserved African communities are often hit hardest by pandemics not because the diseases are
-          stronger, but
-          because early response tools:
-        </p>
-        <ul>
-          <li>Fail to reflect the local realities.</li>
-          <li>Ignore cultural behaviors, mobility patterns, and informal health systems.</li>
-          <li>Are reactive, not predictive.</li>
-          <li>Don't offer real-time, community-driven insights.</li>
-        </ul>
-        <p>
-          This leads to delayed, scattered responses that increase transmission, overwhelm healthcare facilities,
-          and cost
-          lives.
-        </p>
-      </div>
-
-
-      <div class="carousel">
-
-        <div class="list">
-          <!-- 1 -->
-          <div class="item" style="background-image: url(images/ebola-victim.jpg);">
-            <div class="content">
-              <div class="title">EpiSim</div>
-              <div class="name">Africa</div>
-              <div class="des">Underserved communities</div>
-              <div class="btn">
-                <button>See More</button>
-                <button>Subscribe</button>
+    <!--Challenge section-->
+    <section class="challenge-section">
+      <div class="top-line"></div>
+      <h2 data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Current challenge.</h2>
+      <div class="challenge-layout">
+        <div class="challenge-section-left">
+          <p data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Underserved Communities</p>
+          <div class="communities">
+            <div class="slide-track">
+              <div class="communities-slide">
+                <img src="images/ebola-victim.webp" alt="Ebola victim">
+                <img src="images/pandemic_sufferings.webp" alt="Pandemic sufferings">
+                <img src="images/slums.jpeg" alt="Slums">
+                <img src="images/face_mask.jpeg" alt="Face mask">
+                <img src="images/Handwashing.jpeg" alt="Handwashing">
+                <img src="images/Africa_pandemic.jpeg" alt="Africa pandemic">
               </div>
-            </div>
-          </div>
-
-          <!-- 2 -->
-          <div class="item" style="background-image: url(images/pandemic_sufferings.jpg);">
-            <div class="content">
-              <div class="title">EpiSim</div>
-              <div class="name">Africa</div>
-              <div class="des">Underserved communities</div>
-              <div class="btn">
-                <button>See More</button>
-                <button>Subscribe</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3 -->
-          <div class="item" style="background-image: url(images/Poor_communities.jpg);">
-            <div class="content">
-              <div class="title">EpiSim</div>
-              <div class="name">Africa</div>
-              <div class="des">Underserved communities</div>
-              <div class="btn">
-                <button>See More</button>
-                <button>Subscribe</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4 -->
-          <div class="item" style="background-image: url(images/Underserved_populated_areas.jpg);">
-            <div class="content">
-              <div class="title">EpiSim</div>
-              <div class="name">Africa</div>
-              <div class="des">Underserved communities</div>
-              <div class="btn">
-                <button>See More</button>
-                <button>Subscribe</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 5 -->
-          <div class="item" style="background-image: url(images/Underserved_communities.jpg);">
-            <div class="content">
-              <div class="title">EpiSim</div>
-              <div class="name">Africa</div>
-              <div class="des">Underserved communities</div>
-              <div class="btn">
-                <button>See More</button>
-                <button>Subscribe</button>
+              <div class="communities-slide">
+                <img src="images/ebola-victim.webp" alt="Ebola victim">
+                <img src="images/pandemic_sufferings.webp" alt="Pandemic sufferings">
+                <img src="images/slums.jpeg" alt="Slums">
+                <img src="images/face_mask.jpeg" alt="Face mask">
+                <img src="images/Handwashing.jpeg" alt="Handwashing">
+                <img src="images/Africa_pandemic.jpeg" alt="Africa pandemic">
               </div>
             </div>
           </div>
         </div>
-
-
-        <!--next prev button-->
-        <div class="arrows">
-          <button class="prev"><i class="fa-solid fa-arrow-left"></i></button>
-          <button class="next"><i class="fa-solid fa-arrow-right"></i></button>
+        <div class="challenge-section-right">
+          <p>
+            In underserved African communities, pandemics expose major gaps in preparedness and response.
+            These regions lack localized, data-driven tools for early warning and real-time planning. <br><br>
+            Most global models overlook Africa's unique social, environmental, and genetic contexts, making
+            them ineffective for local decision-making. <br><br>
+            Crises like COVID-19 have revealed these weaknesses, highlighting the urgent need for tailored
+            solutions that protect the continent's most vulnerable populations.
+          </p>
         </div>
-
-
-        <!-- time running -->
-        <div class="timeRunning"></div>
-
       </div>
-
-    </div>
+    </section>
 
     <!-- SOLUTIONS SECTION -->
     <section class="solutions-section">
-      <div class="top-line"></div>
-      <h2 class="section-title">Our Solutions</h2>
+  <div class="top-line"></div>
+  <h2 class="section-title" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+    What EpiSim Africa Offers.
+  </h2>
 
-      <div class="solutions-grid">
-        <!-- 1. Local Movement Patterns -->
-        <div class="solution-card">
-          <div class="icon-wrapper">
-            <dotlottie-player src="https://lottie.host/612b9e7d-372a-4cdb-82e0-6edccd262b17/LisUtZgUyW.lottie"
-              background="transparent" speed="1" loop autoplay></dotlottie-player>
-          </div>
-          <div class="overlay-text">
-            <h2>1. Local Movement Patterns</h2>
-            <p>EpiSim maps and simulates how people move through informal settlements, rural paths, and urban centers.
-              This allows us to predict how a disease can spread based on real transportation routes, daily routines,
-              and migration trends not just idealized city maps.</p>
-          </div>
+  <div class="container">
+    <div class="card__container">
+      
+      <!-- 1 -->
+      <article class="card__article" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+        <div class="icon-wrapper">
+          <dotlottie-player src="https://lottie.host/15ff7d65-5d70-4937-840b-037a3491d5e0/fjD1HjG074.lottie"
+            background="transparent" speed="1.5" loop autoplay></dotlottie-player>
         </div>
-
-        <!-- 2. Social Interactions -->
-        <div class="solution-card">
-          <div class="icon-wrapper">
-            <dotlottie-player src="https://lottie.host/83bb550c-29a7-4ae2-b1ae-d670e8809fff/bWm19FGpU0.lottie"
-              background="transparent" speed="1" loop autoplay></dotlottie-player>
-          </div>
-          <div class="overlay-text">
-            <h2>2. Social Interactions</h2>
-            <p>Through agent-based modeling, EpiSim simulates population movement, infection rates, and health
-              infrastructure in real-time. This helps optimize vaccine delivery, PPE distribution, and emergency routes
-              — ensuring critical resources reach the right places faster.</p>
-          </div>
+        <div class="card__data">
+          <span class="card__description">Human Movement Mapping</span>
+          <h2 class="card__title">Local Movement Patterns</h2>
+          <p class="card__button">EpiSim simulates how people move across rural and urban areas to model disease spread in
+            real environments.</p>
         </div>
+      </article>
 
-        <!-- 3. Environmental Data -->
-        <div class="solution-card">
-          <div class="icon-wrapper">
-            <dotlottie-player src="https://lottie.host/65bb63ff-e765-46f4-aa0e-22a325718e9d/8VfDPfRIfJ.lottie"
-              background="transparent" speed="1" loop autoplay></dotlottie-player>
-          </div>
-          <div class="overlay-text">
-            <h2>3. Environmental Data</h2>
-            <p>EpiSim factors in heat, humidity, altitude, and weather conditions — all of which impact how diseases
-              behave. This helps customize outbreak forecasts for specific African climates like coastal regions or
-              highlands.</p>
-          </div>
+      <!-- 2 -->
+      <article class="card__article" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+        <div class="icon-wrapper">
+          <dotlottie-player src="https://lottie.host/83bb550c-29a7-4ae2-b1ae-d670e8809fff/bWm19FGpU0.lottie"
+            background="transparent" speed="1" loop autoplay></dotlottie-player>
         </div>
-
-        <!-- 4. Community Reporting -->
-        <div class="solution-card">
-          <div class="icon-wrapper">
-            <dotlottie-player src="https://lottie.host/bb5edbcd-f4a0-4bb9-8b33-ba7cea80f82b/Gd1VLWxzlG.lottie"
-              background="transparent" speed="1" loop autoplay></dotlottie-player>
-          </div>
-          <div class="overlay-text">
-            <h2>4. Community Reporting</h2>
-            <p>Local health workers, clinics, schools, and individuals can submit early reports via mobile tools —
-              allowing EpiSim to detect warning signs before outbreaks explode.</p>
-          </div>
+        <div class="card__data">
+          <span class="card__description">Social Interaction Modeling</span>
+          <h2 class="card__title">Social Interactions</h2>
+          <p class="card__button">Agent-based modeling helps plan resource deployment like vaccines and PPE based on contact
+            patterns.</p>
         </div>
+      </article>
 
-        <!-- 5. Community Training -->
-        <div class="solution-card">
-          <div class="icon-wrapper">
-            <dotlottie-player src="https://lottie.host/your-new-lottie1.lottie" background="transparent" speed="1" loop
-              autoplay></dotlottie-player>
-          </div>
-          <div class="overlay-text">
-            <h2>5. Community Training</h2>
-            <p>EpiSim offers interactive simulations to help communities practice outbreak response — from quarantine
-              and distancing to hygiene habits — reducing panic and misinformation.</p>
-          </div>
+      <!-- 3 -->
+      <article class="card__article" data-aos="fade-right" data-aos-duration="800" data-aos-delay="200">
+        <div class="icon-wrapper">
+          <dotlottie-player src="https://lottie.host/65bb63ff-e765-46f4-aa0e-22a325718e9d/8VfDPfRIfJ.lottie"
+            background="transparent" speed="1" loop autoplay></dotlottie-player>
         </div>
-
-        <!-- 6. Smart Resource Planning -->
-        <div class="solution-card">
-          <div class="icon-wrapper">
-            <dotlottie-player src="https://lottie.host/your-new-lottie2.lottie" background="transparent" speed="1" loop
-              autoplay></dotlottie-player>
-          </div>
-          <div class="overlay-text">
-            <h2>6. Smart Resource Planning</h2>
-            <p>EpiSim helps planners simulate and test resource delivery routes in advance — optimizing how vaccines,
-              PPE, and aid supplies are distributed when time matters most.</p>
-          </div>
+        <div class="card__data">
+          <span class="card__description">Environment Simulation</span>
+          <h2 class="card__title">Environmental Data</h2>
+          <p class="card__button">Factors like altitude, weather, and temperature are used to localize outbreak behavior in
+            different regions.</p>
         </div>
-      </div>
-    </section>
+      </article>
 
+      <!-- 4 -->
+      <article class="card__article" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+        <div class="icon-wrapper">
+          <dotlottie-player src="https://lottie.host/ee31c95b-b9a4-484b-905a-7e7f13d5f03d/Rr5zPEMf32.lottie"
+            background="transparent" speed="1" style="transform: scale(1.5); transform-origin: center;" loop autoplay></dotlottie-player>
+        </div>
+        <div class="card__data">
+          <span class="card__description">Mobile Health Feedback</span>
+          <h2 class="card__title">Community Reporting</h2>
+          <p class="card__button">Health workers and locals submit early reports that help detect outbreaks in real-time.</p>
+        </div>
+      </article>
 
+      <!-- 5 -->
+      <article class="card__article" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+        <div class="icon-wrapper">
+          <dotlottie-player src="https://lottie.host/1d0de3e1-a75a-4a09-bc73-22dcde291ebf/NuY0751s7m.lottie"
+            background="transparent" speed="1" style="transform: scale(1.5); transform-origin: center;"  loop autoplay></dotlottie-player>
+        </div>
+        <div class="card__data">
+          <span class="card__description">Simulated Drills</span>
+          <h2 class="card__title">Community Training</h2>
+          <p class="card__button">Simulations teach communities how to react to outbreaks — improving preparedness and
+            reducing panic.</p>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="card__article" data-aos="fade-right" data-aos-duration="800" data-aos-delay="200">
+        <div class="icon-wrapper">
+          <dotlottie-player src="https://lottie.host/9c421822-c7cf-4b22-a7e6-37768a8f088c/zumE5Cbewt.lottie"
+            background="transparent" speed="1" loop autoplay></dotlottie-player>
+        </div>
+        <div class="card__data">
+          <span class="card__description">Logistical Planning</span>
+          <h2 class="card__title">Smart Resource Planning</h2>
+          <p class="card__button">Plan distribution routes for aid and health supplies in advance, ensuring faster delivery
+            when time matters most.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
 
     <!-- QUESTIONS SECTION -->
 
@@ -311,7 +267,7 @@
 
 
             <dotlottie-player src="https://lottie.host/c1385d22-c66f-4b9e-b015-e6e715852e56/SQMEQqnT4f.lottie"
-              background="transparent" speed="1" style="width: 550px; height: 550px" loop autoplay></dotlottie-player>
+              background="transparent" speed="1" style="width: 350px; height: 350px" loop autoplay></dotlottie-player>
 
 
           </div>
@@ -398,13 +354,13 @@
     <!-- TEAM SECTION-->
 
     <section class="team-section" id="team">
-      <h2>Meet Our team</h2>
+      <h2>Meet Our team.</h2>
       <div class="row">
         <!-- Column 1-->
         <div class="column">
           <div class="card" data-aos="fade-right" data-aos-duration="800" data-aos-delay="200">
             <div class="img-container">
-              <img src="images/Prof pics/Jude prof pic.jpg" alt="Jude Prof pic">
+              <img src="images/Prof pics/Jude prof pic.webp" alt="Jude Prof pic">
             </div>
             <h3>Jude Hunja</h3>
             <p>Team Lead <br>Backend Developer</p>
@@ -429,10 +385,10 @@
           <div class="card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
 
             <div class="img-container">
-              <img src="images/Prof pics/Felix Nduati prof pic.jpg" alt="">
+              <img src="images/Prof pics/Felix Nduati prof pic.webp" alt="Felix prof pic">
             </div>
             <h3>Felix Nduati</h3>
-            <p>Frontend <br> UI/UX designer</p>
+            <p>Frontend <br> Developer</p>
             <div class="icons">
               <a href="#">
                 <i class="fab fa-x-twitter"></i>
@@ -453,7 +409,7 @@
         <div class="column">
           <div class="card" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
             <div class="img-container">
-              <img src="images/Prof pics/Ciku Karis.jpg" alt="Wanjiku Prof pic">
+              <img src="images/Prof pics/Ciku Karis.webp" alt="Wanjiku Prof pic">
             </div>
             <h3>Wanjiku Kariuki</h3>
             <p>Researcher</p>
@@ -478,7 +434,7 @@
           <div class="card" data-aos="fade-right" data-aos-duration="800" data-aos-delay="200">
 
             <div class="img-container">
-              <img src="images/Prof pics/Star Prof pic.jpg" alt="Esther Prof pic">
+              <img src="images/Prof pics/Star Prof pic.webp" alt="Esther Prof pic">
             </div>
             <h3>Esther Muthoni</h3>
             <p>Data Analyst</p>
@@ -529,7 +485,7 @@
           <div class="card" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
 
             <div class="img-container">
-              <img src="images/Prof pics/Alvin prof pic.jpg" alt="Alvin Prof pic">
+              <img src="images/Prof pics/Alvin prof pic.webp" alt="Alvin Prof pic">
             </div>
             <h3>Alvin Gikunju</h3>
             <p>Backend developer</p>
@@ -562,9 +518,8 @@
         empower communities, and shape a brighter future.
       </p>
       <div class="partners-logos">
-        <img src="images/JKUAT logo.png" alt="JKUAT Logo" class="partner-logo" data-aos="zoom-in-down">
-        <img src="images/JHUB Africa logo.png" alt="JHUB Logo" class="partner-logo" data-aos="zoom-in-down"
-          data-aos-delay="100">
+        <img src="images/JKUAT logo.png" alt="JKUAT Logo" class="partner-logo" width="150px" height="150px" loading="lazy">
+        <img src="images/JHUB Africa logo.png" alt="JHUB Logo" class="partner-logo" width="150px" height="150px" loading="lazy">
       </div>
 
     </section>
@@ -578,7 +533,7 @@
 
       <!-- Logo Box -->
       <div class="footer-box footer-logo">
-        <img class="footer-logo-img" src="images/Episim Africa demo 3 w.map@4x.png" alt="EpiSim Logo">
+        <img class="footer-logo-img" src="images/Episim Africa demo 3 w.map@4x.png" loading="lazy" alt="EpiSim Logo">
       </div>
 
       <!-- About -->
@@ -609,26 +564,80 @@
   </footer>
 
 
+  <!-- GSAP Core and Plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+    integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://unpkg.com/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+
+  <!-- Inline GSAP Animation Script -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Split the paragraph inside .split-text
+    const split = new SplitType(".split-text p", {
+      types: "chars",
+    });
+
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: ".split-text",
+        start: "top 70%",
+        end: "bottom 80%",
+        scrub: 0.2,
+      },
+      delay: 0.07, // <-- Delay before animation starts
+    }).to(split.chars, {
+      color: "white",
+      stagger: 0.02,
+      duration: 0.1,
+      ease: "power2.out",
+    });
+  </script>
+
+  <script>
+  // Split the right paragraph into characters
+  const myText = new SplitType('.challenge-section-right p', {
+    types: 'words, chars'
+  });
+
+  // Set initial state for characters (hidden & pushed down)
+  gsap.set('.challenge-section-right .char', {
+    y: 20,
+    opacity: 0
+  });
+
+  // Animate characters on scroll
+  gsap.to('.challenge-section-right .char', {
+    y: 0,
+    opacity: 1,
+    stagger: 0.01,
+    duration: 0.05,
+    ease: "power2.out",
+    scrollTrigger: {
+      trigger: '.challenge-section-right',
+      start: 'top 80%',
+      toggleActions: 'play none none reset'
+    }
+  });
+</script>
+
+  
 
 
-
-
-  <!-- particles js files -->
-
-  <!-- first particles.js then app.js-->
-
+  <!-- Particles.js Files -->
   <script src="particles.js/particles.js"></script>
   <script src="particles.js/app.js"></script>
-  <script src="myJS/header.js"></script>
-  <script src="problem.js"></script>
+
+  <!-- Custom JavaScript Files -->
   <script src="myJS/main.js"></script>
 
-  <!-- AOS script LAST -->
+  <!-- AOS Script (Last) -->
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script>
     AOS.init();
   </script>
-
 
 </body>
 
