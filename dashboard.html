@@ -6,6 +6,7 @@
     <title>COVID-19 ABM for Kenya</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
     <link
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
@@ -329,6 +330,14 @@
               <div class="legend-color bg-gray-500"></div>
               <span class="text-sm">Essential Worker</span>
             </div>
+            <div class="legend-item">
+              <img
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF9800'%3E%3Cpath d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/%3E%3C/svg%3E"
+                class="legend-color"
+                style="border-radius: 0"
+              />
+              <span class="text-sm">Household</span>
+            </div>
           </div>
         </div>
       </div>
@@ -460,6 +469,17 @@
         { from: 2, to: 5, distance: 80 },
         { from: 1, to: 7, distance: 100 },
       ];
+
+      // Household icon
+      const householdIcon = L.icon({
+        iconUrl:
+          "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF9800'%3E%3Cpath d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/%3E%3C/svg%3E",
+        iconSize: [16, 16],
+        iconAnchor: [8, 8],
+      });
+
+      // Global simulation constants
+      const SPEED_MULTIPLIER = 5; // make agents cover more distance per day
 
       // Agent class
       class Agent {
@@ -865,7 +885,7 @@
           this.initializeMap();
           this.initializeControls();
           this.setupChart();
-          this.initializePopulation();
+          // Population will be initialized after county polygons load
         }
 
         initializeMap() {
@@ -879,26 +899,54 @@
             maxZoom: 20,
           }).setView([0.0236, 37.9062], 6.5);
 
-          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-            attribution:
-              '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-            bounds: [
-              [4.7, 33.9],
-              [-4.7, 41.9],
-            ],
-          }).addTo(this.map);
+          L.tileLayer(
+            "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+            {
+              attribution:
+                '© <a href="https://carto.com/attributions">CARTO</a> | © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+              subdomains: "abcd",
+              bounds: [
+                [4.7, 33.9],
+                [-4.7, 41.9],
+              ],
+            }
+          ).addTo(this.map);
 
           this.kenyaLayer = L.geoJSON().addTo(this.map);
-          fetch(
-            "https://raw.githubusercontent.com/CodeForAfrica/kenya-counties-geojson/master/kenya-counties.geojson"
-          )
-            .then((response) => response.json())
+          fetch("ke_county.json")
+            .then((r) => r.json())
             .then((data) => {
-              this.kenyaLayer.addData(data);
-              this.map.fitBounds(this.kenyaLayer.getBounds());
-            });
+              this.kenyaLayer
+                .addData(data)
+                .setStyle({ color: "#555", weight: 1, fillOpacity: 0 });
 
-          this.roadsLayer = L.geoJSON().addTo(this.map);
+              // build county lookup for agent placement
+              this.countyPolygons = {};
+              this._countyPolygonsNormalized = {};
+              const normalize = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
+              data.features.forEach((f) => {
+                const name = (
+                  f.properties.NAME_1 ||
+                  f.properties.name ||
+                  f.properties.COUNTY ||
+                  ""
+                ).trim();
+                if (name) {
+                  this.countyPolygons[name] = f;
+                  this._countyPolygonsNormalized[normalize(name)] = f;
+                }
+              });
+
+              this.map.fitBounds(this.kenyaLayer.getBounds());
+
+              // now that polygons are ready, create population
+              this.initializePopulation();
+            })
+            .catch((err) =>
+              console.error("Failed to load county polygons", err)
+            );
+
+          /*this.roadsLayer = L.geoJSON(null, { style: { color: "#FF6B6B", weight: 1.5 } }).addTo(this.map);
           fetch("https://overpass-api.de/api/interpreter", {
             method: "POST",
             body: `
@@ -912,7 +960,7 @@
             .then((data) => {
               const geojson = osmtogeojson(data);
               this.roadsLayer.addData(geojson);
-            });
+            });*/
         }
 
         initializeControls() {
@@ -1101,7 +1149,14 @@
                   ? 1 + remainingAgents / populationSize
                   : 1)
             );
-            const polygon = this.countyPolygons ? this.countyPolygons[county.name] : null;
+            const normalize = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
+            let polygon = this.countyPolygons
+              ? this.countyPolygons[county.name]
+              : null;
+            if (!polygon && this._countyPolygonsNormalized) {
+              polygon =
+                this._countyPolygonsNormalized[normalize(county.name)] || null;
+            }
             for (let i = 0; i < countyHouseholdCount; i++) {
               const isUrban =
                 Math.random() < KENYA_DEMOGRAPHICS.urbanRuralSplit.urban / 100;
@@ -1110,8 +1165,9 @@
                 const pt = randomPointInPolygon(polygon);
                 location = { lat: pt.lat, lng: pt.lng };
               } else {
-                // fallback to centroid + random
-                const variation = isUrban ? 0.03 : 0.05;
+                // If still no polygon found, attempt random bbox jitter but log warning
+                console.warn(`Polygon missing for county: ${county.name}`);
+                const variation = isUrban ? 0.3 : 0.5; // wider spread
                 location = {
                   lat: county.lat + (Math.random() * variation - variation / 2),
                   lng: county.lng + (Math.random() * variation - variation / 2),
@@ -1124,6 +1180,19 @@
               });
             }
           }
+
+          // Add household markers
+          if (!this.householdsLayer) {
+            this.householdsLayer = L.layerGroup().addTo(this.map);
+          } else {
+            this.householdsLayer.clearLayers();
+          }
+          households.forEach((h) => {
+            L.marker([h.location.lat, h.location.lng], {
+              icon: householdIcon,
+              interactive: false,
+            }).addTo(this.householdsLayer);
+          });
 
           // Create agents within households
           let agentId = 0;
@@ -1177,13 +1246,40 @@
                 };
               }
               agent.marker = L.circleMarker([lat, lng], {
-                radius: 5,
+                radius: 4,
                 fillColor: agent.color,
                 color: "#000",
                 weight: 1,
                 opacity: 1,
                 fillOpacity: 0.8,
-              }).addTo(this.map);
+              })
+                .addTo(this.map)
+                .on("mouseover", (e) => {
+                  const tooltip = document.getElementById("tooltip");
+                  tooltip.innerHTML = `
+                    <div><strong>Agent #${agent.id}</strong></div>
+                    <div>Status: ${agent.status}</div>
+                    <div>Age: ${agent.age}</div>
+                    <div>County: ${agent.county}</div>
+                    <div>Worker: ${
+                      agent.isHealthcareWorker
+                        ? "Healthcare"
+                        : agent.isEssentialWorker
+                        ? "Essential"
+                        : "None"
+                    }</div>
+                  `;
+                  tooltip.style.display = "block";
+                })
+                .on("mousemove", (e) => {
+                  const tooltip = document.getElementById("tooltip");
+                  tooltip.style.left = e.originalEvent.pageX + 15 + "px";
+                  tooltip.style.top = e.originalEvent.pageY + 15 + "px";
+                })
+                .on("mouseout", () => {
+                  const tooltip = document.getElementById("tooltip");
+                  tooltip.style.display = "none";
+                });
               this.agents.push(agent);
               agentsPerCounty[household.county]--;
             }
@@ -1325,6 +1421,24 @@
           this.day = 0;
           this.updateChart();
         }
+      }
+
+      function randomPointInPolygon(polygon) {
+        const bbox = turf.bbox(polygon);
+        let point;
+        let attempts = 0;
+        do {
+          const lng = Math.random() * (bbox[2] - bbox[0]) + bbox[0];
+          const lat = Math.random() * (bbox[3] - bbox[1]) + bbox[1];
+          point = turf.point([lng, lat]);
+          attempts++;
+          if (attempts > 1000)
+            throw new Error("Failed to find point in polygon");
+        } while (!turf.booleanPointInPolygon(point, polygon));
+        return {
+          lat: point.geometry.coordinates[1],
+          lng: point.geometry.coordinates[0],
+        };
       }
 
       // Initialize simulation
