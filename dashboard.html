@@ -85,15 +85,15 @@
                   >Population Size</label
                 >
                 <span id="populationSizeValue" class="text-sm text-gray-500"
-                  >1000</span
+                  >5000</span
                 >
               </div>
               <input
                 type="range"
                 id="populationSize"
                 min="100"
-                max="2000"
-                value="1000"
+                max="10000"
+                value="5000"
                 step="100"
                 class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
               />
@@ -106,15 +106,15 @@
                   >Initial Infected</label
                 >
                 <span id="initialInfectedValue" class="text-sm text-gray-500"
-                  >5</span
+                  >50</span
                 >
               </div>
               <input
                 type="range"
                 id="initialInfected"
                 min="1"
-                max="50"
-                value="5"
+                max="200"
+                value="50"
                 class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
               />
             </div>
@@ -265,7 +265,7 @@
               id="totalPopulation"
               class="text-2xl font-semibold text-gray-800"
             >
-              1000
+              5000
             </p>
           </div>
           <div class="bg-white p-4 rounded-lg shadow">
@@ -274,13 +274,13 @@
               id="susceptibleCount"
               class="text-2xl font-semibold text-blue-600"
             >
-              995
+              4950
             </p>
           </div>
           <div class="bg-white p-4 rounded-lg shadow">
             <h3 class="text-sm font-medium text-gray-500">Infected</h3>
             <p id="infectedCount" class="text-2xl font-semibold text-red-600">
-              5
+              50
             </p>
           </div>
           <div class="bg-white p-4 rounded-lg shadow">
@@ -322,14 +322,7 @@
               <div class="legend-color bg-yellow-500"></div>
               <span class="text-sm">Vaccinated</span>
             </div>
-            <div class="legend-item">
-              <div class="legend-color bg-purple-500"></div>
-              <span class="text-sm">Healthcare Worker</span>
-            </div>
-            <div class="legend-item">
-              <div class="legend-color bg-gray-500"></div>
-              <span class="text-sm">Essential Worker</span>
-            </div>
+
             <div class="legend-item">
               <img
                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF9800'%3E%3Cpath d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/%3E%3C/svg%3E"
@@ -373,8 +366,7 @@
         ],
         urbanRuralSplit: { urban: 27.8, rural: 72.2 },
         householdSize: 3.9,
-        healthcareWorkers: 0.5,
-        essentialWorkers: 15,
+
         comorbidities: {
           hypertension: 24.5,
           diabetes: 2.4,
@@ -483,22 +475,12 @@
 
       // Agent class
       class Agent {
-        constructor(
-          id,
-          lat,
-          lng,
-          age,
-          isHealthcareWorker,
-          isEssentialWorker,
-          county,
-          isUrban
-        ) {
+        constructor(id, lat, lng, age, county, isUrban) {
           this.id = id;
           this.lat = lat;
           this.lng = lng;
           this.age = age;
-          this.isHealthcareWorker = isHealthcareWorker;
-          this.isEssentialWorker = isEssentialWorker;
+
           this.county = county;
           this.isUrban = isUrban;
           this.status = "susceptible";
@@ -521,8 +503,6 @@
         }
 
         determineMovementPattern() {
-          if (this.isHealthcareWorker) return "high_mobility";
-          if (this.isEssentialWorker) return "medium_mobility";
           if (this.age < 18) return "low_mobility";
           if (this.age >= 65) return "very_low_mobility";
           if (this.isUrban) return "medium_mobility";
@@ -608,31 +588,12 @@
           if (this.status === "infected") return "#EF4444";
           if (this.status === "recovered") return "#10B981";
           if (this.status === "vaccinated") return "#F59E0B";
-          if (this.isHealthcareWorker) return "#8B5CF6";
-          if (this.isEssentialWorker) return "#6B7280";
+
           return "#3B82F6";
         }
 
         chooseNewTarget(roadNodes) {
-          if (this.isHealthcareWorker || this.isEssentialWorker) {
-            if (!this.workplace) {
-              const county =
-                roadNodes.find((n) => n.county === this.county) || roadNodes[0];
-              this.workplace = {
-                lat: county.lat + (Math.random() * 0.05 - 0.025),
-                lng: county.lng + (Math.random() * 0.05 - 0.025),
-              };
-            }
-            this.path = this.findPath(
-              this.lat,
-              this.lng,
-              this.workplace.lat,
-              this.workplace.lng,
-              roadNodes
-            );
-            if (!this.path.length) this.path = [this.workplace];
-            this.currentPathIndex = 0;
-          } else if (this.age < 18 && Math.random() < 0.3) {
+          if (this.age < 18 && Math.random() < 0.3) {
             const county =
               roadNodes.find((n) => n.county === this.county) || roadNodes[0];
             const school = {
@@ -811,11 +772,7 @@
             if (this.marker) this.marker.setStyle({ fillColor: this.color });
           }
 
-          if (
-            interventionParams.lockdown &&
-            !this.isEssentialWorker &&
-            !this.isHealthcareWorker
-          ) {
+          if (interventionParams.lockdown) {
             this.speed *= 0.3;
             this.dailyContacts = Math.max(3, this.dailyContacts * 0.3);
           } else {
@@ -885,6 +842,7 @@
           this.initializeMap();
           this.initializeControls();
           this.setupChart();
+          this.reset()
           // Population will be initialized after county polygons load
         }
 
@@ -916,14 +874,14 @@
           fetch("ke_county.json")
             .then((r) => r.json())
             .then((data) => {
-              this.kenyaLayer
-                .addData(data)
-                .setStyle({ color: "#555", weight: 1, fillOpacity: 0 });
-
+              console.log("got Data")
+              console.log(data)
+              this.kenyaLayer.addData(data).setStyle({ color: "#555", weight: 1, fillOpacity: 0 });
               // build county lookup for agent placement
               this.countyPolygons = {};
               this._countyPolygonsNormalized = {};
               const normalize = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
+
               data.features.forEach((f) => {
                 const name = (
                   f.properties.NAME_1 ||
@@ -1142,28 +1100,18 @@
 
           // Create households per county
           for (const county of countyProportions) {
-            const countyHouseholdCount = Math.round(
-              householdCount *
-                county.proportion *
-                (county.name === "Nairobi"
-                  ? 1 + remainingAgents / populationSize
-                  : 1)
-            );
+            const countyHouseholdCount = Math.round(householdCount * county.proportion * (county.name === "Nairobi" ? 1 + remainingAgents / populationSize : 1));
             const normalize = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
-            let polygon = this.countyPolygons
-              ? this.countyPolygons[county.name]
-              : null;
-            if (!polygon && this._countyPolygonsNormalized) {
-              polygon =
-                this._countyPolygonsNormalized[normalize(county.name)] || null;
-            }
+            let polygon = this.countyPolygons ? this.countyPolygons[county.name] : null;
+
+            if (!polygon && this._countyPolygonsNormalized) polygon = this._countyPolygonsNormalized[normalize(county.name)] || null;
             for (let i = 0; i < countyHouseholdCount; i++) {
-              const isUrban =
-                Math.random() < KENYA_DEMOGRAPHICS.urbanRuralSplit.urban / 100;
+              const isUrban = Math.random() < KENYA_DEMOGRAPHICS.urbanRuralSplit.urban / 100;
               let location;
               if (polygon) {
                 const pt = randomPointInPolygon(polygon);
                 location = { lat: pt.lat, lng: pt.lng };
+                console.log(location)
               } else {
                 // If still no polygon found, attempt random bbox jitter but log warning
                 console.warn(`Polygon missing for county: ${county.name}`);
@@ -1209,11 +1157,7 @@
 
             for (let i = 0; i < householdSize; i++) {
               const age = this.generateAge();
-              const isHealthcareWorker =
-                Math.random() < KENYA_DEMOGRAPHICS.healthcareWorkers / 100;
-              const isEssentialWorker =
-                !isHealthcareWorker &&
-                Math.random() < KENYA_DEMOGRAPHICS.essentialWorkers / 100;
+
               const variation = 0.01;
               const lat =
                 household.location.lat +
@@ -1227,8 +1171,6 @@
                 lat,
                 lng,
                 age,
-                isHealthcareWorker,
-                isEssentialWorker,
                 household.county,
                 household.isUrban
               );
@@ -1236,15 +1178,6 @@
                 lat: household.location.lat,
                 lng: household.location.lng,
               };
-              if (isHealthcareWorker || isEssentialWorker) {
-                const countyNode =
-                  ROAD_NODES.find((n) => n.county === household.county) ||
-                  ROAD_NODES[0];
-                agent.workplace = {
-                  lat: countyNode.lat + (Math.random() * 0.05 - 0.025),
-                  lng: countyNode.lng + (Math.random() * 0.05 - 0.025),
-                };
-              }
               agent.marker = L.circleMarker([lat, lng], {
                 radius: 4,
                 fillColor: agent.color,
@@ -1261,13 +1194,7 @@
                     <div>Status: ${agent.status}</div>
                     <div>Age: ${agent.age}</div>
                     <div>County: ${agent.county}</div>
-                    <div>Worker: ${
-                      agent.isHealthcareWorker
-                        ? "Healthcare"
-                        : agent.isEssentialWorker
-                        ? "Essential"
-                        : "None"
-                    }</div>
+                    
                   `;
                   tooltip.style.display = "block";
                 })
