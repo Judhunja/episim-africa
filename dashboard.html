@@ -85,7 +85,7 @@
                   >Population Size</label
                 >
                 <span id="populationSizeValue" class="text-sm text-gray-500"
-                  >5000</span
+                  >2000</span
                 >
               </div>
               <input
@@ -93,7 +93,7 @@
                 id="populationSize"
                 min="100"
                 max="10000"
-                value="5000"
+                value="2000"
                 step="100"
                 class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
               />
@@ -106,7 +106,7 @@
                   >Initial Infected</label
                 >
                 <span id="initialInfectedValue" class="text-sm text-gray-500"
-                  >50</span
+                  >100</span
                 >
               </div>
               <input
@@ -114,7 +114,7 @@
                 id="initialInfected"
                 min="1"
                 max="200"
-                value="50"
+                value="100"
                 class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
               />
             </div>
@@ -338,7 +338,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://unpkg.com/osmtogeojson@3.0.0-beta.4/osmtogeojson.js"></script>
-    <script>
+    <script type="module">
       // Kenya population demographics (2019 census)
       const KENYA_DEMOGRAPHICS = {
         ageDistribution: [
@@ -376,6 +376,10 @@
       };
 
       // Kenyan counties with 2019 census population and coordinates
+      const SUB_COUNTIES = [
+      {name: ""}
+      ]
+
       const KENYAN_COUNTIES = [
         {
           name: "Nairobi",
@@ -871,11 +875,9 @@
           ).addTo(this.map);
 
           this.kenyaLayer = L.geoJSON().addTo(this.map);
-          fetch("ke_county.json")
+          fetch("geoBoundaries-KEN-ADM2_simplified.geojson")
             .then((r) => r.json())
             .then((data) => {
-              console.log("got Data")
-              console.log(data)
               this.kenyaLayer.addData(data).setStyle({ color: "#555", weight: 1, fillOpacity: 0 });
               // build county lookup for agent placement
               this.countyPolygons = {};
@@ -883,12 +885,7 @@
               const normalize = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
 
               data.features.forEach((f) => {
-                const name = (
-                  f.properties.NAME_1 ||
-                  f.properties.name ||
-                  f.properties.COUNTY ||
-                  ""
-                ).trim();
+                const name = f.properties.shapeName;
                 if (name) {
                   this.countyPolygons[name] = f;
                   this._countyPolygonsNormalized[normalize(name)] = f;
@@ -1083,6 +1080,12 @@
           // Calculate agents per county
           const agentsPerCounty = {};
           let remainingAgents = populationSize;
+
+          console.log("Here")
+          console.log(constituencies)
+          console.log("There")
+
+          // for constituency in 
           for (const county of countyProportions) {
             const agents = Math.round(populationSize * county.proportion);
             agentsPerCounty[county.name] = Math.min(agents, remainingAgents);
@@ -1111,7 +1114,6 @@
               if (polygon) {
                 const pt = randomPointInPolygon(polygon);
                 location = { lat: pt.lat, lng: pt.lng };
-                console.log(location)
               } else {
                 // If still no polygon found, attempt random bbox jitter but log warning
                 console.warn(`Polygon missing for county: ${county.name}`);
@@ -1194,7 +1196,7 @@
                     <div>Status: ${agent.status}</div>
                     <div>Age: ${agent.age}</div>
                     <div>County: ${agent.county}</div>
-                    
+
                   `;
                   tooltip.style.display = "block";
                 })
