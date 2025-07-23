@@ -72,7 +72,7 @@
           moving along roads, distributed by 2019 census population.
         </p>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 gap-6">
           <div class="bg-gray-50 p-4 rounded-lg">
             <h2 class="text-xl font-semibold text-gray-700 mb-4">
               Simulation Controls
@@ -376,9 +376,300 @@
       };
 
       // Kenyan counties with 2019 census population and coordinates
-      const SUB_COUNTIES = [
-      {name: ""}
-      ]
+      const SUB_COUNTIES = [{ name: "" }];
+
+      const constituencies = [
+        "Ainabkoi",
+        "Ainamoi",
+        "Aldai",
+        "Alego Usonga",
+        "Awendo",
+        "Bahati",
+        "Balambala",
+        "Banissa",
+        "Baringo Central",
+        "Baringo North",
+        "Baringo South",
+        "Belgut",
+        "Bobasi",
+        "Bomachoge Borabu",
+        "Bomachoge Chache",
+        "Bomet Central",
+        "Bomet East",
+        "Bonchari",
+        "Bondo",
+        "Borabu",
+        "Budalangi",
+        "Bumula",
+        "Bura",
+        "Buret",
+        "Butere",
+        "Butula",
+        "Buuri",
+        "Cental Imenti",
+        "Changamwe",
+        "Chepalungu",
+        "Cherangany",
+        "Chesumei",
+        "Dadaab",
+        "Dagoretti",
+        "Dujis",
+        "Eldama Ravine",
+        "Eldas",
+        "Embakasi Central",
+        "Embakasi East",
+        "Embakasi North",
+        "Embakasi South",
+        "Embakasi West",
+        "Emgwen",
+        "Emuhaya",
+        "Emurua Dikirr",
+        "Endebess",
+        "Fafi",
+        "Funyula",
+        "Gachoka",
+        "Galole",
+        "Ganze",
+        "Garsen",
+        "Gatanga",
+        "Gatundu North",
+        "Gatundu South",
+        "Gem",
+        "Gichugu",
+        "Gilgil",
+        "Githunguri",
+        "Hamisi",
+        "Homa Bay",
+        "Igembe Central",
+        "Igembe North",
+        "Igembe South",
+        "Ijara",
+        "Ikolomani",
+        "Isiolo North",
+        "Isiolo South",
+        "Jomvu",
+        "Juja",
+        "Kabete",
+        "Kabondo Kasipul",
+        "Kabuchai",
+        "Kacheliba",
+        "Kaiti",
+        "Kajiado Central",
+        "Kajiado East",
+        "Kajiado North",
+        "Kajiado South",
+        "Kajiado West",
+        "Kaloleni",
+        "Kamukunji",
+        "Kandara",
+        "Kanduyi",
+        "Kangema",
+        "Kangundo",
+        "Kapenguria",
+        "Kapseret",
+        "Karachuonyo",
+        "Kasarani",
+        "Kasipul",
+        "Kathiani",
+        "Keiyo North",
+        "Keiyo South",
+        "Kesses",
+        "Khwisero",
+        "Kiambaa",
+        "Kiambu",
+        "Kibra",
+        "Kibwezi East",
+        "Kibwezi West",
+        "Kieni",
+        "Kigumo",
+        "Kiharu",
+        "Kikuyu",
+        "Kilgoris",
+        "Kilifi North",
+        "Kilifi South",
+        "Kilimani",
+        "Kilome",
+        "Kimilili",
+        "Kiminini",
+        "Kinango",
+        "Kinangop",
+        "Kipipiri",
+        "Kipkelion East",
+        "Kipkelion West",
+        "Kirinyaga Central",
+        "Kisauni",
+        "Kisumu Central",
+        "Kisumu East",
+        "Kisumu West",
+        "Kitui Central",
+        "Kitui East",
+        "Kitui Rural",
+        "Kitui South",
+        "Kitui West",
+        "Kitutu Chache North",
+        "Kitutu Chache South",
+        "Kitutu Masaba",
+        "Konoin",
+        "Kuresoi North",
+        "Kuresoi South",
+        "Kuria East",
+        "Kuria West",
+        "Kwanza",
+        "Lafey",
+        "Lagdera",
+        "Laikipia East",
+        "Laikipia North",
+        "Laikipia West",
+        "Laisamis",
+        "Lamu East",
+        "Lamu West",
+        "Langata",
+        "Lari",
+        "Likoni",
+        "Likuyani",
+        "Limuru",
+        "Loima",
+        "Luanda",
+        "Lugari",
+        "Lunga Lunga",
+        "Lurambi",
+        "Maara",
+        "Machakos Town",
+        "Magarini",
+        "Makadara",
+        "Makueni",
+        "Malava",
+        "Malindi",
+        "Mandera East",
+        "Mandera North",
+        "Mandera South",
+        "Mandera West",
+        "Manyatta",
+        "Maragwa",
+        "Marakwet East",
+        "Marakwet West",
+        "Masinga",
+        "Matayos",
+        "Mathare",
+        "Mathioya",
+        "Mathira",
+        "Matuga",
+        "Matungu",
+        "Matungulu",
+        "Mavoko",
+        "Mbooni",
+        "Mogotio",
+        "Moiben",
+        "Molo",
+        "Mosop",
+        "Moyale",
+        "Msambweni",
+        "Mt. Elgon",
+        "Muhoroni",
+        "Mukurweni",
+        "Mumias East",
+        "Mumias West",
+        "Mvita",
+        "Mwala",
+        "Mwatate",
+        "Mwea",
+        "Mwingi East",
+        "Mwingi North",
+        "Mwingi West",
+        "Naivasha",
+        "Nakuru Town East",
+        "Nakuru Town West",
+        "Nambale",
+        "Nandi Hills",
+        "Narok East",
+        "Narok North",
+        "Narok South",
+        "Narok West",
+        "Navakholo",
+        "Ndaragwa",
+        "Ndhiwa",
+        "Ndia",
+        "Nithi",
+        "Njoro",
+        "North Horr",
+        "North Imenti",
+        "North Mugirango",
+        "Nyakach",
+        "Nyali",
+        "Nyando",
+        "Nyaribari Chache",
+        "Nyaribari Masaba",
+        "Nyatike",
+        "Nyeri Town",
+        "Ol Jorok",
+        "Ol Kalou",
+        "Othaya",
+        "Pokot South",
+        "Rabai",
+        "Rangwe",
+        "Rarieda",
+        "Rongai",
+        "Rongo",
+        "Roysambu",
+        "Ruaraka",
+        "Ruiru",
+        "Runyenjes",
+        "Sabatia",
+        "Saboti",
+        "Saku",
+        "Samburu East",
+        "Samburu North",
+        "Samburu West",
+        "Seme",
+        "Shinyalu",
+        "Siakago",
+        "Sigor",
+        "Sigowet/Soin",
+        "Sirisia",
+        "Sotik",
+        "South Imenti",
+        "South Mugirango",
+        "Soy",
+        "Starehe",
+        "Suba North",
+        "Suba South",
+        "Subukia",
+        "Suna East",
+        "Suna West",
+        "Tarbaj",
+        "Taveta",
+        "Teso North",
+        "Teso South",
+        "Tetu",
+        "Tharaka",
+        "Thika Town",
+        "Tiaty",
+        "Tigania East",
+        "Tigania West",
+        "Tinderet",
+        "Tongaren",
+        "Turbo",
+        "Turkana Central",
+        "Turkana East",
+        "Turkana North",
+        "Turkana South",
+        "Turkana West",
+        "Ugenya",
+        "Ugunja",
+        "Uriri",
+        "Vihiga",
+        "Voi",
+        "Wajir East",
+        "Wajir North",
+        "Wajir South",
+        "Wajir West",
+        "Webuye East",
+        "Webuye West",
+        "West Mugirango",
+        "Westlands",
+        "Wundanyi",
+        "Yatta",
+      ];
 
       const KENYAN_COUNTIES = [
         {
@@ -470,7 +761,7 @@
       const householdIcon = L.icon({
         iconUrl:
           "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF9800'%3E%3Cpath d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/%3E%3C/svg%3E",
-        iconSize: [16, 16],
+        iconSize: [10, 10],
         iconAnchor: [8, 8],
       });
 
@@ -479,13 +770,13 @@
 
       // Agent class
       class Agent {
-        constructor(id, lat, lng, age, county, isUrban) {
+        constructor(id, lat, lng, age, constituency, isUrban) {
           this.id = id;
           this.lat = lat;
           this.lng = lng;
           this.age = age;
 
-          this.county = county;
+          this.constituency = constituency;
           this.isUrban = isUrban;
           this.status = "susceptible";
           this.daysInfected = 0;
@@ -846,7 +1137,7 @@
           this.initializeMap();
           this.initializeControls();
           this.setupChart();
-          this.reset()
+          this.reset();
           // Population will be initialized after county polygons load
         }
 
@@ -859,7 +1150,7 @@
             maxBoundsViscosity: 1.0,
             minZoom: 6.5,
             maxZoom: 20,
-          }).setView([0.0236, 37.9062], 6.5);
+          }).setView([0.036, 37.9062], 8.5);
 
           L.tileLayer(
             "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
@@ -878,7 +1169,9 @@
           fetch("geoBoundaries-KEN-ADM2_simplified.geojson")
             .then((r) => r.json())
             .then((data) => {
-              this.kenyaLayer.addData(data).setStyle({ color: "#555", weight: 1, fillOpacity: 0 });
+              this.kenyaLayer
+                .addData(data)
+                .setStyle({ color: "#555", weight: 1, fillOpacity: 0 });
               // build county lookup for agent placement
               this.countyPolygons = {};
               this._countyPolygonsNormalized = {};
@@ -891,7 +1184,6 @@
                   this._countyPolygonsNormalized[normalize(name)] = f;
                 }
               });
-
               this.map.fitBounds(this.kenyaLayer.getBounds());
 
               // now that polygons are ready, create population
@@ -1079,13 +1371,25 @@
 
           // Calculate agents per county
           const agentsPerCounty = {};
+          const agentsPerConstituency = {};
           let remainingAgents = populationSize;
 
-          console.log("Here")
-          console.log(constituencies)
-          console.log("There")
+          console.log("Here");
+          console.log("There");
 
-          // for constituency in 
+          // dividing the agents among the constituencies
+          for (const constituency of constituencies) {
+            const agents = Math.round(populationSize / constituencies.length);
+            agentsPerConstituency[constituency] = agents;
+            remainingAgents -= agents;
+          }
+
+          // adding the remaining agents to Starehe
+          if (remainingAgents > 0)
+            agentsPerConstituency["Starehe"] += remainingAgents;
+
+          // for constituency in
+          /*
           for (const county of countyProportions) {
             const agents = Math.round(populationSize * county.proportion);
             agentsPerCounty[county.name] = Math.min(agents, remainingAgents);
@@ -1095,38 +1399,51 @@
           if (remainingAgents > 0) {
             agentsPerCounty["Nairobi"] += remainingAgents;
           }
+          */
 
           const householdCount = Math.ceil(
             populationSize / KENYA_DEMOGRAPHICS.householdSize
           );
           const households = [];
 
-          // Create households per county
-          for (const county of countyProportions) {
-            const countyHouseholdCount = Math.round(householdCount * county.proportion * (county.name === "Nairobi" ? 1 + remainingAgents / populationSize : 1));
+          for (const constituency of constituencies) {
+            const constituencyHouseholdCount = Math.ceil(
+              agentsPerConstituency[constituency] /
+                KENYA_DEMOGRAPHICS.householdSize
+            );
             const normalize = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
-            let polygon = this.countyPolygons ? this.countyPolygons[county.name] : null;
+            const polygon = this.countyPolygons
+              ? this.countyPolygons[constituency]
+              : null;
 
-            if (!polygon && this._countyPolygonsNormalized) polygon = this._countyPolygonsNormalized[normalize(county.name)] || null;
-            for (let i = 0; i < countyHouseholdCount; i++) {
-              const isUrban = Math.random() < KENYA_DEMOGRAPHICS.urbanRuralSplit.urban / 100;
+            if (!polygon && this._countyPolygonsNormalized)
+              polygon =
+                this._countyPolygonNormalized[normalize(constituency.name)] ||
+                null;
+
+            for (let i = 0; i < constituencyHouseholdCount; i++) {
+              const isUrban =
+                Math.random() < KENYA_DEMOGRAPHICS.urbanRuralSplit.urban / 100;
               let location;
               if (polygon) {
                 const pt = randomPointInPolygon(polygon);
                 location = { lat: pt.lat, lng: pt.lng };
               } else {
-                // If still no polygon found, attempt random bbox jitter but log warning
-                console.warn(`Polygon missing for county: ${county.name}`);
-                const variation = isUrban ? 0.3 : 0.5; // wider spread
+                console.warn(`Polygon Missing for ${constituency}`);
+                const variation = isUrban ? 0.3 : 0.5;
                 location = {
-                  lat: county.lat + (Math.random() * variation - variation / 2),
-                  lng: county.lng + (Math.random() * variation - variation / 2),
+                  lat:
+                    constituency.lat +
+                    (Math.random() * variation - variation / 2),
+                  lng:
+                    constituency.lng +
+                    (Math.random() * variation - variation / 2),
                 };
               }
               households.push({
                 location,
                 isUrban,
-                county: county.name,
+                constituency: constituency,
               });
             }
           }
@@ -1147,20 +1464,22 @@
           // Create agents within households
           let agentId = 0;
           for (const household of households) {
-            const countyAgents = agentsPerCounty[household.county] || 0;
-            if (countyAgents <= 0) continue;
+            const constituencyAgents =
+              agentsPerConstituency[household.constituency] || 0;
+            console.log(constituencyAgents);
+            if (constituencyAgents <= 0) continue;
             const householdSize = Math.min(
               Math.floor(
                 KENYA_DEMOGRAPHICS.householdSize * (0.8 + Math.random() * 0.4)
               ),
-              countyAgents,
+              constituencyAgents,
               populationSize - this.agents.length
             );
 
             for (let i = 0; i < householdSize; i++) {
               const age = this.generateAge();
 
-              const variation = 0.01;
+              const variation = 0.001;
               const lat =
                 household.location.lat +
                 (Math.random() * variation - variation / 2);
@@ -1173,7 +1492,7 @@
                 lat,
                 lng,
                 age,
-                household.county,
+                household.constituency,
                 household.isUrban
               );
               agent.homeLocation = {
@@ -1181,7 +1500,7 @@
                 lng: household.location.lng,
               };
               agent.marker = L.circleMarker([lat, lng], {
-                radius: 4,
+                radius: 3,
                 fillColor: agent.color,
                 color: "#000",
                 weight: 1,
@@ -1195,7 +1514,7 @@
                     <div><strong>Agent #${agent.id}</strong></div>
                     <div>Status: ${agent.status}</div>
                     <div>Age: ${agent.age}</div>
-                    <div>County: ${agent.county}</div>
+                    <div>County: ${agent.constituency}</div>
 
                   `;
                   tooltip.style.display = "block";
@@ -1210,7 +1529,8 @@
                   tooltip.style.display = "none";
                 });
               this.agents.push(agent);
-              agentsPerCounty[household.county]--;
+              console.log(agent);
+              agentsPerConstituency[household.constituency]--;
             }
           }
 

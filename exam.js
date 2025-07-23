@@ -1,5 +1,4 @@
-
-export const constituencies = [
+const constituencies = [
     {
       id: 0,
       name: "Dagoretti North",
@@ -627,4 +626,3 @@ export const constituencies = [
   { id: 243, name: "Nyaribari Masaba", county: "Kisii", lat: -0.6667, lng: 34.7667 },
   { id: 244, name: "South Mugirango", county: "Kisii", lat: -0.6667, lng: 34.7667 }
 ];
-  

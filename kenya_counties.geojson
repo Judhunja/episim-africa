@@ -1,1044 +1,292 @@
-{
-  "type": "FeatureCollection",
-  "features": [
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Nairobi",
-        "code": 47,
-        "population": 4397073,
-        "capital": "Nairobi City"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [36.90458, -1.16071],
-            [36.90809, -1.16157],
-            [36.9123, -1.16145],
-            [36.91572, -1.16157],
-            [36.92072, -1.16334],
-            [36.9245, -1.16597],
-            [36.9267, -1.16816],
-            [36.93073, -1.16884],
-            [36.93433, -1.17006],
-            [36.9383, -1.17195],
-            [36.94153, -1.17457],
-            [36.94074, -1.17793],
-            [36.93171, -1.18733],
-            [36.92249, -1.19734],
-            [36.9195, -1.19874],
-            [36.91791, -1.20228],
-            [36.9159, -1.20466],
-            [36.91352, -1.20796],
-            [36.91651, -1.21248],
-            [36.91974, -1.21473],
-            [36.92212, -1.21718],
-            [36.92512, -1.21815],
-            [36.92829, -1.21974],
-            [36.93171, -1.22334],
-            [36.93409, -1.22163],
-            [36.93909, -1.22218],
-            [36.94752, -1.22597],
-            [36.95569, -1.22804],
-            [36.96009, -1.22816],
-            [36.96454, -1.22883],
-            [36.9715, -1.22816],
-            [36.97913, -1.22474],
-            [36.90458, -1.16071]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Mombasa",
-        "code": 1,
-        "population": 1208333,
-        "capital": "Mombasa"
-      },
-      "geometry": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [39.66821, -4.04348],
-              [39.6725, -4.048],
-              [39.678, -4.05],
-              [39.684, -4.045],
-              [39.69, -4.04],
-              [39.695, -4.03],
-              [39.7, -4.02],
-              [39.695, -4.01],
-              [39.69, -4.005],
-              [39.685, -4.0],
-              [39.68, -4.005],
-              [39.675, -4.015],
-              [39.67, -4.025],
-              [39.66821, -4.04348]
-            ]
-          ],
-          [
-            [
-              [39.65, -4.06],
-              [39.655, -4.065],
-              [39.66, -4.06],
-              [39.655, -4.055],
-              [39.65, -4.06]
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Kisumu",
-        "code": 42,
-        "population": 1155574,
-        "capital": "Kisumu"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [34.76171, -0.10221],
-            [34.765, -0.108],
-            [34.77, -0.115],
-            [34.775, -0.12],
-            [34.78, -0.125],
-            [34.785, -0.13],
-            [34.79, -0.135],
-            [34.795, -0.14],
-            [34.79, -0.145],
-            [34.785, -0.15],
-            [34.78, -0.155],
-            [34.775, -0.15],
-            [34.77, -0.145],
-            [34.765, -0.14],
-            [34.76171, -0.10221]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Nakuru",
-        "code": 32,
-        "population": 2162202,
-        "capital": "Nakuru"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [36.08, -0.3031],
-            [36.085, -0.31],
-            [36.09, -0.315],
-            [36.095, -0.32],
-            [36.1, -0.325],
-            [36.105, -0.33],
-            [36.11, -0.335],
-            [36.115, -0.34],
-            [36.11, -0.345],
-            [36.105, -0.35],
-            [36.1, -0.355],
-            [36.095, -0.35],
-            [36.09, -0.345],
-            [36.085, -0.34],
-            [36.08, -0.3031]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Kiambu",
-        "code": 22,
-        "population": 2417735,
-        "capital": "Thika"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [36.8355, -1.1714],
-            [36.84, -1.175],
-            [36.845, -1.18],
-            [36.85, -1.185],
-            [36.855, -1.19],
-            [36.8355, -1.1714]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Kakamega",
-        "code": 37,
-        "population": 1867579,
-        "capital": "Kakamega"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [34.7519, 0.2827],
-            [34.755, 0.278],
-            [34.76, 0.273],
-            [34.765, 0.268],
-            [34.7519, 0.2827]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Bungoma",
-        "code": 39,
-        "population": 1670570,
-        "capital": "Bungoma"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [34.5605, 0.5635],
-            [34.565, 0.558],
-            [34.57, 0.553],
-            [34.575, 0.548],
-            [34.5605, 0.5635]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Meru",
-        "code": 12,
-        "population": 1545714,
-        "capital": "Meru"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [37.6456, 0.0471],
-            [37.65, 0.042],
-            [37.655, 0.037],
-            [37.66, 0.032],
-            [37.6456, 0.0471]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Kilifi",
-        "code": 3,
-        "population": 1453787,
-        "capital": "Kilifi"
-      },
-      "geometry": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [39.9093, -3.5107],
-              [39.914, -3.515],
-              [39.919, -3.52],
-              [39.924, -3.525],
-              [39.9093, -3.5107]
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Machakos",
-        "code": 17,
-        "population": 1416149,
-        "capital": "Machakos"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [37.2634, -1.5187],
-            [37.268, -1.523],
-            [37.273, -1.528],
-            [37.278, -1.533],
-            [37.2634, -1.5187]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Uasin Gishu",
-        "code": 27,
-        "population": 1163186,
-        "capital": "Eldoret"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [35.2699, 0.5204],
-            [35.274, 0.515],
-            [35.279, 0.51],
-            [35.284, 0.505],
-            [35.2699, 0.5204]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Kisii",
-        "code": 45,
-        "population": 1266860,
-        "capital": "Kisii"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [34.7664, -0.6814],
-            [34.771, -0.686],
-            [34.776, -0.691],
-            [34.781, -0.696],
-            [34.7664, -0.6814]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Kitui",
-        "code": 15,
-        "population": 1136197,
-        "capital": "Kitui"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [38.018, -1.374],
-            [38.023, -1.379],
-            [38.028, -1.384],
-            [38.033, -1.389],
-            [38.018, -1.374]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Kericho",
-        "code": 35,
-        "population": 901777,
-        "capital": "Kericho"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [35.2831, -0.3677],
-            [35.288, -0.372],
-            [35.293, -0.377],
-            [35.298, -0.382],
-            [35.2831, -0.3677]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Nyeri",
-        "code": 19,
-        "population": 759164,
-        "capital": "Nyeri"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [36.9476, -0.4201],
-            [36.952, -0.425],
-            [36.957, -0.43],
-            [36.962, -0.435],
-            [36.9476, -0.4201]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Homa Bay",
-        "code": 43,
-        "population": 1131950,
-        "capital": "Homa Bay"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [34.4531, -0.5273],
-            [34.458, -0.532],
-            [34.463, -0.537],
-            [34.468, -0.542],
-            [34.4531, -0.5273]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Busia",
-        "code": 40,
-        "population": 893681,
-        "capital": "Busia"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [34.1115, 0.4608],
-            [34.116, 0.455],
-            [34.121, 0.45],
-            [34.126, 0.445],
-            [34.1115, 0.4608]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Migori",
-        "code": 44,
-        "population": 1116436,
-        "capital": "Migori"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [34.4731, -1.0634],
-            [34.478, -1.068],
-            [34.483, -1.073],
-            [34.488, -1.078],
-            [34.4731, -1.0634]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Trans Nzoia",
-        "code": 26,
-        "population": 990341,
-        "capital": "Kitale"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [34.9507, 1.0567],
-            [34.955, 1.051],
-            [34.96, 1.046],
-            [34.965, 1.041],
-            [34.9507, 1.0567]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Narok",
-        "code": 33,
-        "population": 1157873,
-        "capital": "Narok"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [35.8601, -1.0783],
-            [35.865, -1.083],
-            [35.87, -1.088],
-            [35.875, -1.093],
-            [35.8601, -1.0783]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Murang'a",
-        "code": 21,
-        "population": 1055299,
-        "capital": "Murang'a"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [37.1526, -0.721],
-            [37.157, -0.726],
-            [37.162, -0.731],
-            [37.167, -0.736],
-            [37.1526, -0.721]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Makueni",
-        "code": 16,
-        "population": 987653,
-        "capital": "Wote"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [37.6203, -1.8041],
-            [37.625, -1.809],
-            [37.63, -1.814],
-            [37.635, -1.819],
-            [37.6203, -1.8041]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Nyandarua",
-        "code": 18,
-        "population": 638289,
-        "capital": "Ol Kalou"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [36.603, -0.4022],
-            [36.608, -0.407],
-            [36.613, -0.412],
-            [36.618, -0.417],
-            [36.603, -0.4022]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Bomet",
-        "code": 36,
-        "population": 875689,
-        "capital": "Bomet"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [35.3418, -0.7813],
-            [35.346, -0.786],
-            [35.351, -0.791],
-            [35.356, -0.796],
-            [35.3418, -0.7813]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Laikipia",
-        "code": 31,
-        "population": 518560,
-        "capital": "Nanyuki"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [36.7819, 0.3606],
-            [36.786, 0.355],
-            [36.791, 0.35],
-            [36.796, 0.345],
-            [36.7819, 0.3606]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Embu",
-        "code": 14,
-        "population": 608599,
-        "capital": "Embu"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [37.4574, -0.5399],
-            [37.462, -0.544],
-            [37.467, -0.549],
-            [37.472, -0.554],
-            [37.4574, -0.5399]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Nandi",
-        "code": 29,
-        "population": 885711,
-        "capital": "Kapsabet"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [35.1269, 0.1836],
-            [35.131, 0.178],
-            [35.136, 0.173],
-            [35.141, 0.168],
-            [35.1269, 0.1836]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Vihiga",
-        "code": 38,
-        "population": 590013,
-        "capital": "Vihiga"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [34.6949, 0.051],
-            [34.699, 0.046],
-            [34.704, 0.041],
-            [34.709, 0.036],
-            [34.6949, 0.051]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Taita Taveta",
-        "code": 6,
-        "population": 340671,
-        "capital": "Wundanyi"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [38.484, -3.316],
-            [38.489, -3.321],
-            [38.494, -3.326],
-            [38.499, -3.331],
-            [38.484, -3.316]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Garissa",
-        "code": 7,
-        "population": 841353,
-        "capital": "Garissa"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [39.6461, -0.4536],
-            [39.651, -0.458],
-            [39.656, -0.463],
-            [39.661, -0.468],
-            [39.6461, -0.4536]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Kwale",
-        "code": 2,
-        "population": 866820,
-        "capital": "Kwale"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [39.4521, -4.1735],
-            [39.457, -4.178],
-            [39.462, -4.183],
-            [39.467, -4.188],
-            [39.4521, -4.1735]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Siaya",
-        "code": 41,
-        "population": 993183,
-        "capital": "Siaya"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [34.2876, -0.0623],
-            [34.292, -0.067],
-            [34.297, -0.072],
-            [34.302, -0.077],
-            [34.2876, -0.0623]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Kirinyaga",
-        "code": 20,
-        "population": 610411,
-        "capital": "Kerugoya"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [37.3827, -0.6591],
-            [37.387, -0.664],
-            [37.392, -0.669],
-            [37.397, -0.674],
-            [37.3827, -0.6591]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Nyamira",
-        "code": 46,
-        "population": 605576,
-        "capital": "Nyamira"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [34.9333, -0.5633],
-            [34.938, -0.568],
-            [34.943, -0.573],
-            [34.948, -0.578],
-            [34.9333, -0.5633]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "West Pokot",
-        "code": 24,
-        "population": 621241,
-        "capital": "Kapenguria"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [35.114, 1.2381],
-            [35.119, 1.233],
-            [35.124, 1.228],
-            [35.129, 1.223],
-            [35.114, 1.2381]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Samburu",
-        "code": 25,
-        "population": 310327,
-        "capital": "Maralal"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [36.9541, 1.2152],
-            [36.959, 1.21],
-            [36.964, 1.205],
-            [36.969, 1.2],
-            [36.9541, 1.2152]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Tana River",
-        "code": 4,
-        "population": 315943,
-        "capital": "Hola"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [40.0307, -1.5125],
-            [40.035, -1.517],
-            [40.04, -1.522],
-            [40.045, -1.527],
-            [40.0307, -1.5125]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Lamu",
-        "code": 5,
-        "population": 143920,
-        "capital": "Lamu"
-      },
-      "geometry": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [40.902, -2.2717],
-              [40.907, -2.276],
-              [40.912, -2.281],
-              [40.917, -2.286],
-              [40.902, -2.2717]
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Isiolo",
-        "code": 11,
-        "population": 268002,
-        "capital": "Isiolo"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [37.5822, 0.3546],
-            [37.587, 0.349],
-            [37.592, 0.344],
-            [37.597, 0.339],
-            [37.5822, 0.3546]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Marsabit",
-        "code": 10,
-        "population": 459785,
-        "capital": "Marsabit"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [37.9909, 2.3359],
-            [37.995, 2.33],
-            [38.0, 2.325],
-            [38.005, 2.32],
-            [37.9909, 2.3359]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Wajir",
-        "code": 8,
-        "population": 781263,
-        "capital": "Wajir"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [40.0573, 1.7471],
-            [40.062, 1.742],
-            [40.067, 1.737],
-            [40.072, 1.732],
-            [40.0573, 1.7471]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Mandera",
-        "code": 9,
-        "population": 867457,
-        "capital": "Mandera"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [41.8569, 3.9373],
-            [41.861, 3.932],
-            [41.866, 3.927],
-            [41.871, 3.922],
-            [41.8569, 3.9373]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Turkana",
-        "code": 23,
-        "population": 926976,
-        "capital": "Lodwar"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [35.5081, 3.5822],
-            [35.513, 3.577],
-            [35.518, 3.572],
-            [35.523, 3.567],
-            [35.5081, 3.5822]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Elgeyo-Marakwet",
-        "code": 28,
-        "population": 454480,
-        "capital": "Iten"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [35.5697, 0.7813],
-            [35.574, 0.776],
-            [35.579, 0.771],
-            [35.584, 0.766],
-            [35.5697, 0.7813]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Baringo",
-        "code": 30,
-        "population": 666763,
-        "capital": "Kabarnet"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [35.9666, 0.4666],
-            [35.971, 0.461],
-            [35.976, 0.456],
-            [35.981, 0.451],
-            [35.9666, 0.4666]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Tharaka-Nithi",
-        "code": 13,
-        "population": 393177,
-        "capital": "Kathwana"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [37.6547, -0.3087],
-            [37.659, -0.313],
-            [37.664, -0.318],
-            [37.669, -0.323],
-            [37.6547, -0.3087]
-          ]
-        ]
-      }
-    }
-  ]
-}
+
+["Ainabkoi",
+"Ainamoi",
+"Aldai",
+"Alego Usonga",
+"Awendo",
+"Bahati",
+"Balambala",
+"Banissa",
+"Baringo Central",
+"Baringo North",
+"Baringo South",
+"Belgut",
+"Bobasi",
+"Bomachoge Borabu",
+"Bomachoge Chache",
+"Bomet Central",
+"Bomet East",
+"Bonchari",
+"Bondo",
+"Borabu",
+"Budalangi",
+"Bumula",
+"Bura",
+"Buret",
+"Butere",
+"Butula",
+"Buuri",
+"Cental Imenti",
+"Changamwe",
+"Chepalungu",
+"Cherangany",
+"Chesumei",
+"Dadaab",
+"Dagoretti",
+"Dujis",
+"Eldama Ravine",
+"Eldas",
+"Embakasi Central",
+"Embakasi East",
+"Embakasi North",
+"Embakasi South",
+"Embakasi West",
+"Emgwen",
+"Emuhaya",
+"Emurua Dikirr",
+"Endebess",
+"Fafi",
+"Funyula",
+"Gachoka",
+"Galole",
+"Ganze",
+"Garsen",
+"Gatanga",
+"Gatundu North",
+"Gatundu South",
+"Gem",
+"Gichugu",
+"Gilgil",
+"Githunguri",
+"Hamisi",
+"Homa Bay",
+"Igembe Central",
+"Igembe North",
+"Igembe South",
+"Ijara",
+"Ikolomani",
+"Isiolo North",
+"Isiolo South",
+"Jomvu",
+"Juja",
+"Kabete",
+"Kabondo Kasipul",
+"Kabuchai",
+"Kacheliba",
+"Kaiti",
+"Kajiado Central",
+"Kajiado East",
+"Kajiado North",
+"Kajiado South",
+"Kajiado West",
+"Kaloleni",
+"Kamukunji",
+"Kandara",
+"Kanduyi",
+"Kangema",
+"Kangundo",
+"Kapenguria",
+"Kapseret",
+"Karachuonyo",
+"Kasarani",
+"Kasipul",
+"Kathiani",
+"Keiyo North",
+"Keiyo South",
+"Kesses",
+"Khwisero",
+"Kiambaa",
+"Kiambu",
+"Kibra",
+"Kibwezi East",
+"Kibwezi West",
+"Kieni",
+"Kigumo",
+"Kiharu",
+"Kikuyu",
+"Kilgoris",
+"Kilifi North",
+"Kilifi South",
+"Kilimani",
+"Kilome",
+"Kimilili",
+"Kiminini",
+"Kinango",
+"Kinangop",
+"Kipipiri",
+"Kipkelion East",
+"Kipkelion West",
+"Kirinyaga Central",
+"Kisauni",
+"Kisumu Central",
+"Kisumu East",
+"Kisumu West",
+"Kitui Central",
+"Kitui East",
+"Kitui Rural",
+"Kitui South",
+"Kitui West",
+"Kitutu Chache North",
+"Kitutu Chache South",
+"Kitutu Masaba",
+"Konoin",
+"Kuresoi North",
+"Kuresoi South",
+"Kuria East",
+"Kuria West",
+"Kwanza",
+"Lafey",
+"Lagdera",
+"Laikipia East",
+"Laikipia North",
+"Laikipia West",
+"Laisamis",
+"Lamu East",
+"Lamu West",
+"Langata",
+"Lari",
+"Likoni",
+"Likuyani",
+"Limuru",
+"Loima",
+"Luanda",
+"Lugari",
+"Lunga Lunga",
+"Lurambi",
+"Maara",
+"Machakos Town",
+"Magarini",
+"Makadara",
+"Makueni",
+"Malava",
+"Malindi",
+"Mandera East",
+"Mandera North",
+"Mandera South",
+"Mandera West",
+"Manyatta",
+"Maragwa",
+"Marakwet East",
+"Marakwet West",
+"Masinga",
+"Matayos",
+"Mathare",
+"Mathioya",
+"Mathira",
+"Matuga",
+"Matungu",
+"Matungulu",
+"Mavoko",
+"Mbooni",
+"Mogotio",
+"Moiben",
+"Molo",
+"Mosop",
+"Moyale",
+"Msambweni",
+"Mt. Elgon",
+"Muhoroni",
+"Mukurweni",
+"Mumias East",
+"Mumias West",
+"Mvita",
+"Mwala",
+"Mwatate",
+"Mwea",
+"Mwingi East",
+"Mwingi North",
+"Mwingi West",
+"Naivasha",
+"Nakuru Town East",
+"Nakuru Town West",
+"Nambale",
+"Nandi Hills",
+"Narok East",
+"Narok North",
+"Narok South",
+"Narok West",
+"Navakholo",
+"Ndaragwa",
+"Ndhiwa",
+"Ndia",
+"Nithi",
+"Njoro",
+"North Horr",
+"North Imenti",
+"North Mugirango",
+"Nyakach",
+"Nyali",
+"Nyando",
+"Nyaribari Chache",
+"Nyaribari Masaba",
+"Nyatike",
+"Nyeri Town",
+"Ol Jorok",
+"Ol Kalou",
+"Othaya",
+"Pokot South",
+"Rabai",
+"Rangwe",
+"Rarieda",
+"Rongai",
+"Rongo",
+"Roysambu",
+"Ruaraka",
+"Ruiru",
+"Runyenjes",
+"Sabatia",
+"Saboti",
+"Saku",
+"Samburu East",
+"Samburu North",
+"Samburu West",
+"Seme",
+"Shinyalu",
+"Siakago",
+"Sigor",
+"Sigowet/Soin",
+"Sirisia",
+"Sotik",
+"South Imenti",
+"South Mugirango",
+"Soy",
+"Starehe",
+"Suba North",
+"Suba South",
+"Subukia",
+"Suna East",
+"Suna West",
+"Tarbaj",
+"Taveta",
+"Teso North",
+"Teso South",
+"Tetu",
+"Tharaka",
+"Thika Town",
+"Tiaty",
+"Tigania East",
+"Tigania West",
+"Tinderet",
+"Tongaren",
+"Turbo",
+"Turkana Central",
+"Turkana East",
+"Turkana North",
+"Turkana South",
+"Turkana West",
+"Ugenya",
+"Ugunja",
+"Uriri",
+"Vihiga",
+"Voi",
+"Wajir East",
+"Wajir North",
+"Wajir South",
+"Wajir West",
+"Webuye East",
+"Webuye West",
+"West Mugirango",
+"Westlands",
+"Wundanyi",
+"Yatta"
+]
