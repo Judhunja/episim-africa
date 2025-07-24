@@ -735,27 +735,9 @@
         },
       ];
 
-      // Simplified road network
-      const ROAD_NODES = [
-        { id: 0, lat: -1.286389, lng: 36.817223, county: "Nairobi" },
-        { id: 1, lat: -4.0435, lng: 39.6682, county: "Mombasa" },
-        { id: 2, lat: -0.1022, lng: 34.7617, county: "Kisumu" },
-        { id: 3, lat: -0.3031, lng: 36.08, county: "Nakuru" },
-        { id: 4, lat: 0.5204, lng: 35.2699, county: "Uasin Gishu" },
-        { id: 5, lat: 0.2827, lng: 34.7519, county: "Kakamega" },
-        { id: 6, lat: 0.0471, lng: 37.6456, county: "Meru" },
-        { id: 7, lat: -3.5107, lng: 39.9093, county: "Kilifi" },
-      ];
-
-      const ROAD_EDGES = [
-        { from: 0, to: 3, distance: 150 },
-        { from: 0, to: 1, distance: 400 },
-        { from: 0, to: 6, distance: 200 },
-        { from: 3, to: 4, distance: 120 },
-        { from: 2, to: 4, distance: 140 },
-        { from: 2, to: 5, distance: 80 },
-        { from: 1, to: 7, distance: 100 },
-      ];
+      // Road network will be parsed from GeoJSON
+      // simulation.roadNodes: array of {id, lat, lng}
+      // simulation.roadEdges: array of {from, to, distance}
 
       // Household icon
       const householdIcon = L.icon({
@@ -887,26 +869,30 @@
           return "#3B82F6";
         }
 
-        chooseNewTarget(roadNodes) {
+        chooseNewTarget(roadNodes, roadEdges) {
+          // Snap current position to nearest road node
+          const snapToNode = (lat, lng, nodes) => {
+            let minDist = Infinity,
+              nearest = nodes[0];
+            for (const n of nodes) {
+              const d = Math.pow(lat - n.lat, 2) + Math.pow(lng - n.lng, 2);
+              if (d < minDist) {
+                minDist = d;
+                nearest = n;
+              }
+            }
+            return nearest;
+          };
+          let target;
           if (this.age < 18 && Math.random() < 0.3) {
-            const county =
-              roadNodes.find((n) => n.county === this.county) || roadNodes[0];
-            const school = {
-              lat: county.lat + (Math.random() * 0.05 - 0.025),
-              lng: county.lng + (Math.random() * 0.05 - 0.025),
+            // Go to a random school location near home
+            target = {
+              lat: this.homeLocation.lat + (Math.random() * 0.05 - 0.025),
+              lng: this.homeLocation.lng + (Math.random() * 0.05 - 0.025),
             };
-            this.path = this.findPath(
-              this.lat,
-              this.lng,
-              school.lat,
-              school.lng,
-              roadNodes
-            );
-            if (!this.path.length) this.path = [school];
-            this.currentPathIndex = 0;
           } else {
             const wanderDistance = this.isUrban ? 0.05 : 0.02;
-            const target = {
+            target = {
               lat:
                 this.homeLocation.lat +
                 (Math.random() * 2 - 1) * wanderDistance,
@@ -914,39 +900,29 @@
                 this.homeLocation.lng +
                 (Math.random() * 2 - 1) * wanderDistance,
             };
-            this.path = this.findPath(
-              this.lat,
-              this.lng,
-              target.lat,
-              target.lng,
-              roadNodes
-            );
-            if (!this.path.length) this.path = [target];
-            this.currentPathIndex = 0;
           }
+          // Snap start and end to road nodes
+          const startNode = snapToNode(this.lat, this.lng, roadNodes);
+          const endNode = snapToNode(target.lat, target.lng, roadNodes);
+          this.path = this.findPath(startNode, endNode, roadNodes, roadEdges);
+          if (!this.path.length) this.path = [endNode];
+          this.currentPathIndex = 0;
         }
 
-        findPath(startLat, startLng, endLat, endLng, roadNodes) {
-          const openSet = [
-            {
-              lat: startLat,
-              lng: startLng,
-              g: 0,
-              h: this.haversine(startLat, startLng, endLat, endLng),
-              f: 0,
-              parent: null,
-            },
-          ];
+        findPath(startNode, endNode, roadNodes, roadEdges) {
+          // Dijkstra's algorithm (could use A* for speed)
+          const openSet = [{ ...startNode, g: 0, f: 0, parent: null }];
           const closedSet = new Set();
-          const path = [];
-
+          const nodeMap = {};
+          roadNodes.forEach((n) => {
+            nodeMap[n.key] = n;
+          });
           while (openSet.length > 0) {
             openSet.sort((a, b) => a.f - b.f);
             const current = openSet.shift();
-            if (
-              Math.abs(current.lat - endLat) < 0.01 &&
-              Math.abs(current.lng - endLng) < 0.01
-            ) {
+            if (current.key === endNode.key) {
+              // Reconstruct path
+              const path = [];
               let node = current;
               while (node) {
                 path.push({ lat: node.lat, lng: node.lng });
@@ -954,54 +930,29 @@
               }
               return path.reverse();
             }
-
-            closedSet.add(`${current.lat},${current.lng}`);
-            const neighbors = ROAD_NODES.filter((n) => {
-              const edge = ROAD_EDGES.find(
-                (e) =>
-                  (e.from === current.id && e.to === n.id) ||
-                  (e.from === n.id && e.to === current.id)
-              );
-              return edge && !closedSet.has(`${n.lat},${n.lng}`);
-            });
-
-            neighbors.forEach((neighbor) => {
-              const g =
-                current.g +
-                this.haversine(
-                  current.lat,
-                  current.lng,
-                  neighbor.lat,
-                  neighbor.lng
+            closedSet.add(current.key);
+            // Find neighbors
+            for (const edge of roadEdges) {
+              let neighborKey = null;
+              if (edge.from === current.key) neighborKey = edge.to;
+              else if (edge.to === current.key) neighborKey = edge.from;
+              if (neighborKey && !closedSet.has(neighborKey)) {
+                const neighbor = nodeMap[neighborKey];
+                if (!neighbor) continue;
+                const g = current.g + edge.distance;
+                const h = Math.sqrt(
+                  Math.pow(neighbor.lat - endNode.lat, 2) +
+                    Math.pow(neighbor.lng - endNode.lng, 2)
                 );
-              const h = this.haversine(
-                neighbor.lat,
-                neighbor.lng,
-                endLat,
-                endLng
-              );
-              const f = g + h;
-
-              if (
-                !openSet.find(
-                  (n) =>
-                    n.lat === neighbor.lat && n.lng === neighbor.lng && n.f <= f
-                )
-              ) {
-                openSet.push({
-                  lat: neighbor.lat,
-                  lng: neighbor.lng,
-                  g,
-                  h,
-                  f,
-                  parent: current,
-                  id: neighbor.id,
-                });
+                const f = g + h;
+                if (!openSet.find((n) => n.key === neighbor.key && n.f <= f)) {
+                  openSet.push({ ...neighbor, g, f, parent: current });
+                }
               }
-            });
+            }
           }
-
-          return [{ lat: endLat, lng: endLng }];
+          // If no path, return direct
+          return [{ lat: endNode.lat, lng: endNode.lng }];
         }
 
         haversine(lat1, lng1, lat2, lng2) {
@@ -1018,37 +969,41 @@
           return (R * c) / 100000;
         }
 
-        move() {
+        move(simulation) {
+          // Use simulation.roadNodes and simulation.roadEdges
           if (!this.path.length || this.currentPathIndex >= this.path.length) {
-            this.chooseNewTarget(ROAD_NODES);
-          }
-
-          const target = this.path[this.currentPathIndex];
-          const dLat = target.lat - this.lat;
-          const dLng = target.lng - this.lng;
-          const distance = this.haversine(
-            this.lat,
-            this.lng,
-            target.lat,
-            target.lng
-          );
-
-          if (distance < 0.001) {
-            this.currentPathIndex++;
-            if (this.currentPathIndex >= this.path.length) {
-              if (Math.random() < 0.05) {
-                this.chooseNewTarget(ROAD_NODES);
-              }
+            if (simulation.roadNodes && simulation.roadEdges) {
+              this.chooseNewTarget(simulation.roadNodes, simulation.roadEdges);
+            } else {
               return;
             }
           }
-
-          const speed =
-            this.speed *
-            (parseFloat(document.getElementById("mobility").value) / 0.5);
-          this.lat += (dLat / distance) * speed;
-          this.lng += (dLng / distance) * speed;
-
+          const target = this.path[this.currentPathIndex];
+          const dLat = target.lat - this.lat;
+          const dLng = target.lng - this.lng;
+          const distance = Math.sqrt(dLat * dLat + dLng * dLng);
+          if (distance < 0.0005) {
+            this.lat = target.lat;
+            this.lng = target.lng;
+            this.currentPathIndex++;
+            if (this.currentPathIndex >= this.path.length) {
+              if (Math.random() < 0.05) {
+                if (simulation.roadNodes && simulation.roadEdges) {
+                  this.chooseNewTarget(
+                    simulation.roadNodes,
+                    simulation.roadEdges
+                  );
+                }
+              }
+              return;
+            }
+          } else {
+            const speed =
+              this.speed *
+              (parseFloat(document.getElementById("mobility").value) / 0.5);
+            this.lat += (dLat / distance) * speed;
+            this.lng += (dLng / distance) * speed;
+          }
           if (this.marker) {
             this.marker.setLatLng([this.lat, this.lng]);
             this.marker.setStyle({ fillColor: this.color });
@@ -1169,14 +1124,9 @@
           fetch("geoBoundaries-KEN-ADM2_simplified.geojson")
             .then((r) => r.json())
             .then((data) => {
-              this.kenyaLayer
-                .addData(data)
-                .setStyle({ color: "#555", weight: 1, fillOpacity: 0 });
-              // build county lookup for agent placement
               this.countyPolygons = {};
               this._countyPolygonsNormalized = {};
               const normalize = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
-
               data.features.forEach((f) => {
                 const name = f.properties.shapeName;
                 if (name) {
@@ -1184,30 +1134,66 @@
                   this._countyPolygonsNormalized[normalize(name)] = f;
                 }
               });
+              this.kenyaLayer
+                .addData(data)
+                .setStyle({ color: "#555", weight: 1, fillOpacity: 0 });
               this.map.fitBounds(this.kenyaLayer.getBounds());
-
-              // now that polygons are ready, create population
               this.initializePopulation();
             })
             .catch((err) =>
               console.error("Failed to load county polygons", err)
             );
 
-          /*this.roadsLayer = L.geoJSON(null, { style: { color: "#FF6B6B", weight: 1.5 } }).addTo(this.map);
-          fetch("https://overpass-api.de/api/interpreter", {
-            method: "POST",
-            body: `
-              [out:json];
-              area[name="Kenya"]->.kenya;
-              way["highway"~"motorway|trunk|primary"](area.kenya);
-              out geom;
-            `,
-          })
+          // Parse road network from GeoJSON
+          this.roadsLayer = L.geoJSON().addTo(this.map);
+          fetch("KEN_Roads.geojson")
             .then((response) => response.json())
             .then((data) => {
-              const geojson = osmtogeojson(data);
-              this.roadsLayer.addData(geojson);
-            });*/
+              this.roadsLayer
+                .addData(data)
+                .setStyle({ color: "grey", weight: 1, fillOpacity: 0 });
+              // Build road graph
+              const nodes = {};
+              const edges = [];
+              let nodeId = 0;
+              function coordKey(coord) {
+                return coord[0].toFixed(6) + "," + coord[1].toFixed(6);
+              }
+              data.features.forEach((f) => {
+                let lines = [];
+                if (f.geometry.type === "LineString")
+                  lines = [f.geometry.coordinates];
+                else if (f.geometry.type === "MultiLineString")
+                  lines = f.geometry.coordinates;
+                lines.forEach((line) => {
+                  for (let i = 0; i < line.length; i++) {
+                    const key = coordKey(line[i]);
+                    if (!nodes[key]) {
+                      nodes[key] = {
+                        id: nodeId++,
+                        lat: line[i][1],
+                        lng: line[i][0],
+                        key,
+                      };
+                    }
+                    if (i > 0) {
+                      const prevKey = coordKey(line[i - 1]);
+                      edges.push({ from: prevKey, to: key });
+                    }
+                  }
+                });
+              });
+              // Calculate edge distances
+              edges.forEach((e) => {
+                const n1 = nodes[e.from];
+                const n2 = nodes[e.to];
+                e.distance = Math.sqrt(
+                  Math.pow(n1.lat - n2.lat, 2) + Math.pow(n1.lng - n2.lng, 2)
+                );
+              });
+              this.roadNodes = Object.values(nodes);
+              this.roadEdges = edges;
+            });
         }
 
         initializeControls() {
@@ -1598,7 +1584,7 @@
               }
             }
             agent.applyInterventions(interventionParams);
-            agent.move();
+            agent.move(this);
             agent.spreadInfection(this.agents, interventionParams, this.map);
           }
 
