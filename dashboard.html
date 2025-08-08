@@ -1,9 +1,11 @@
+/* Model with time calculation and time realism */
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>COVID-19 ABM for Kenya</title>
+    <title>Kenya Disease Simulation Platform</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
@@ -59,130 +61,366 @@
         box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1),
           0 1px 2px 0 rgba(0, 0, 0, 0.06);
       }
+      .parameter-section {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
     </style>
   </head>
   <body class="bg-gray-100">
     <div class="container mx-auto px-4 py-8">
       <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
         <h1 class="text-3xl font-bold text-gray-800 mb-2">
-          COVID-19 Agent-Based Model for Kenya
+          Kenya Disease Simulation Platform
         </h1>
         <p class="text-gray-600 mb-4">
-          This model simulates the spread of COVID-19 in Kenya with agents
-          moving along roads, distributed by 2019 census population.
+          A comprehensive agent-based model for simulating disease spread in
+          Kenya. Customize disease characteristics, transmission modes, genetic
+          factors, and interventions to model any infectious disease with
+          realistic population distribution based on 2019 census data.
         </p>
 
-        <div class="grid grid-cols-1 gap-6">
-          <div class="bg-gray-50 p-4 rounded-lg">
-            <h2 class="text-xl font-semibold text-gray-700 mb-4">
-              Simulation Controls
-            </h2>
-            <div class="mb-6">
-              <div class="flex justify-between items-center mb-2">
-                <label
-                  for="populationSize"
-                  class="text-sm font-medium text-gray-700"
-                  >Population Size</label
-                >
-                <span id="populationSizeValue" class="text-sm text-gray-500"
-                  >2000</span
-                >
+        <!-- Parameters Section -->
+        <div class="mb-8">
+          <h2 class="text-xl font-semibold text-gray-700 mb-4">
+            Simulation Parameters
+          </h2>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6"
+          >
+            <!-- Basic Simulation Parameters -->
+            <div class="parameter-section">
+              <h3 class="text-lg font-semibold text-gray-700 mb-3">
+                Basic Parameters
+              </h3>
+              <div class="mb-4">
+                <div class="flex justify-between items-center mb-2">
+                  <label
+                    for="populationSize"
+                    class="text-sm font-medium text-gray-700"
+                    >Population Size</label
+                  >
+                  <span id="populationSizeValue" class="text-sm text-gray-500"
+                    >2000</span
+                  >
+                </div>
+                <input
+                  type="range"
+                  id="populationSize"
+                  min="100"
+                  max="10000"
+                  value="2000"
+                  step="100"
+                  class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                />
               </div>
-              <input
-                type="range"
-                id="populationSize"
-                min="100"
-                max="10000"
-                value="2000"
-                step="100"
-                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
-              />
-            </div>
-            <div class="mb-6">
-              <div class="flex justify-between items-center mb-2">
-                <label
-                  for="initialInfected"
-                  class="text-sm font-medium text-gray-700"
-                  >Initial Infected</label
-                >
-                <span id="initialInfectedValue" class="text-sm text-gray-500"
-                  >100</span
-                >
+              <div class="mb-4">
+                <div class="flex justify-between items-center mb-2">
+                  <label
+                    for="initialInfected"
+                    class="text-sm font-medium text-gray-700"
+                    >Initial Infected</label
+                  >
+                  <span id="initialInfectedValue" class="text-sm text-gray-500"
+                    >10</span
+                  >
+                </div>
+                <input
+                  type="range"
+                  id="initialInfected"
+                  min="1"
+                  max="200"
+                  value="10"
+                  class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                />
               </div>
-              <input
-                type="range"
-                id="initialInfected"
-                min="1"
-                max="200"
-                value="100"
-                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
-              />
-            </div>
-            <div class="mb-6">
-              <div class="flex justify-between items-center mb-2">
-                <label
-                  for="transmissionRate"
-                  class="text-sm font-medium text-gray-700"
-                  >Transmission Rate</label
-                >
-                <span id="transmissionRateValue" class="text-sm text-gray-500"
-                  >0.3</span
-                >
+              <div class="mb-4">
+                <div class="flex justify-between items-center mb-2">
+                  <label
+                    for="mobility"
+                    class="text-sm font-medium text-gray-700"
+                    >Population Mobility</label
+                  >
+                  <span id="mobilityValue" class="text-sm text-gray-500"
+                    >0.5</span
+                  >
+                </div>
+                <input
+                  type="range"
+                  id="mobility"
+                  min="0.1"
+                  max="1"
+                  value="0.5"
+                  step="0.1"
+                  class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                />
               </div>
-              <input
-                type="range"
-                id="transmissionRate"
-                min="0.1"
-                max="0.8"
-                value="0.3"
-                step="0.05"
-                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
-              />
             </div>
-            <div class="mb-6">
-              <div class="flex justify-between items-center mb-2">
-                <label
-                  for="recoveryTime"
-                  class="text-sm font-medium text-gray-700"
-                  >Average Recovery Time (days)</label
-                >
-                <span id="recoveryTimeValue" class="text-sm text-gray-500"
-                  >14</span
-                >
+
+            <!-- Disease Characteristics -->
+            <div class="parameter-section">
+              <h3 class="text-lg font-semibold text-gray-700 mb-3">
+                Disease Characteristics
+              </h3>
+              <div class="mb-4">
+                <div class="flex justify-between items-center mb-2">
+                  <label
+                    for="transmissionRate"
+                    class="text-sm font-medium text-gray-700"
+                    >Base Transmission Rate</label
+                  >
+                  <span id="transmissionRateValue" class="text-sm text-gray-500"
+                    >0.3</span
+                  >
+                </div>
+                <input
+                  type="range"
+                  id="transmissionRate"
+                  min="0.01"
+                  max="0.9"
+                  value="0.3"
+                  step="0.01"
+                  class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                />
               </div>
-              <input
-                type="range"
-                id="recoveryTime"
-                min="5"
-                max="30"
-                value="14"
-                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
-              />
-            </div>
-            <div class="mb-6">
-              <div class="flex justify-between items-center mb-2">
-                <label for="mobility" class="text-sm font-medium text-gray-700"
-                  >Population Mobility</label
-                >
-                <span id="mobilityValue" class="text-sm text-gray-500"
-                  >0.5</span
-                >
+              <div class="mb-4">
+                <div class="flex justify-between items-center mb-2">
+                  <label
+                    for="incubationPeriod"
+                    class="text-sm font-medium text-gray-700"
+                    >Incubation Period (days)</label
+                  >
+                  <span id="incubationPeriodValue" class="text-sm text-gray-500"
+                    >5</span
+                  >
+                </div>
+                <input
+                  type="range"
+                  id="incubationPeriod"
+                  min="1"
+                  max="30"
+                  value="5"
+                  class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                />
               </div>
-              <input
-                type="range"
-                id="mobility"
-                min="0.1"
-                max="1"
-                value="0.5"
-                step="0.1"
-                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
-              />
+              <div class="mb-4">
+                <div class="flex justify-between items-center mb-2">
+                  <label
+                    for="infectiousPeriod"
+                    class="text-sm font-medium text-gray-700"
+                    >Infectious Period (days)</label
+                  >
+                  <span id="infectiousPeriodValue" class="text-sm text-gray-500"
+                    >10</span
+                  >
+                </div>
+                <input
+                  type="range"
+                  id="infectiousPeriod"
+                  min="1"
+                  max="30"
+                  value="10"
+                  class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                />
+              </div>
+              <div class="mb-4">
+                <div class="flex justify-between items-center mb-2">
+                  <label
+                    for="recoveryTime"
+                    class="text-sm font-medium text-gray-700"
+                    >Recovery Time (days)</label
+                  >
+                  <span id="recoveryTimeValue" class="text-sm text-gray-500"
+                    >14</span
+                  >
+                </div>
+                <input
+                  type="range"
+                  id="recoveryTime"
+                  min="3"
+                  max="60"
+                  value="14"
+                  class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                />
+              </div>
+              <div class="mb-4">
+                <div class="flex justify-between items-center mb-2">
+                  <label
+                    for="baseFatalityRate"
+                    class="text-sm font-medium text-gray-700"
+                    >Base Fatality Rate (%)</label
+                  >
+                  <span id="baseFatalityRateValue" class="text-sm text-gray-500"
+                    >2.0</span
+                  >
+                </div>
+                <input
+                  type="range"
+                  id="baseFatalityRate"
+                  min="0.1"
+                  max="50"
+                  value="2.0"
+                  step="0.1"
+                  class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                />
+              </div>
             </div>
-            <div class="mb-6">
-              <label class="block text-sm font-medium text-gray-700 mb-2"
-                >Intervention Strategies</label
-              >
-              <div class="space-y-2">
+
+            <!-- Transmission Modes -->
+            <div class="parameter-section">
+              <h3 class="text-lg font-semibold text-gray-700 mb-3">
+                Transmission Modes
+              </h3>
+              <div class="space-y-3">
+                <div class="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="airborneTransmission"
+                    checked
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  />
+                  <label
+                    for="airborneTransmission"
+                    class="ml-2 text-sm text-gray-700"
+                    >Airborne/Respiratory</label
+                  >
+                </div>
+                <div class="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="contactTransmission"
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  />
+                  <label
+                    for="contactTransmission"
+                    class="ml-2 text-sm text-gray-700"
+                    >Direct Contact</label
+                  >
+                </div>
+                <div class="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="vectorTransmission"
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  />
+                  <label
+                    for="vectorTransmission"
+                    class="ml-2 text-sm text-gray-700"
+                    >Vector-borne</label
+                  >
+                </div>
+                <div class="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="waterborneTransmission"
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  />
+                  <label
+                    for="waterborneTransmission"
+                    class="ml-2 text-sm text-gray-700"
+                    >Waterborne</label
+                  >
+                </div>
+                <div class="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="sexualTransmission"
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  />
+                  <label
+                    for="sexualTransmission"
+                    class="ml-2 text-sm text-gray-700"
+                    >Sexual</label
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Genetic and Environmental Factors -->
+            <div class="parameter-section">
+              <h3 class="text-lg font-semibold text-gray-700 mb-3">
+                Genetic & Environmental Factors
+              </h3>
+              <div class="mb-4">
+                <div class="flex justify-between items-center mb-2">
+                  <label
+                    for="geneticSusceptibility"
+                    class="text-sm font-medium text-gray-700"
+                    >Genetic Susceptibility Variation</label
+                  >
+                  <span
+                    id="geneticSusceptibilityValue"
+                    class="text-sm text-gray-500"
+                    >0.2</span
+                  >
+                </div>
+                <input
+                  type="range"
+                  id="geneticSusceptibility"
+                  min="0"
+                  max="1"
+                  value="0.2"
+                  step="0.05"
+                  class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                />
+              </div>
+              <div class="mb-4">
+                <div class="flex justify-between items-center mb-2">
+                  <label
+                    for="environmentalFactor"
+                    class="text-sm font-medium text-gray-700"
+                    >Environmental Impact</label
+                  >
+                  <span
+                    id="environmentalFactorValue"
+                    class="text-sm text-gray-500"
+                    >0.1</span
+                  >
+                </div>
+                <input
+                  type="range"
+                  id="environmentalFactor"
+                  min="0"
+                  max="1"
+                  value="0.1"
+                  step="0.05"
+                  class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                />
+              </div>
+              <div class="mb-4">
+                <div class="flex justify-between items-center mb-2">
+                  <label
+                    for="seasonalVariation"
+                    class="text-sm font-medium text-gray-700"
+                    >Seasonal Variation</label
+                  >
+                  <span
+                    id="seasonalVariationValue"
+                    class="text-sm text-gray-500"
+                    >0.3</span
+                  >
+                </div>
+                <input
+                  type="range"
+                  id="seasonalVariation"
+                  min="0"
+                  max="1"
+                  value="0.3"
+                  step="0.1"
+                  class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                />
+              </div>
+            </div>
+
+            <!-- Intervention Strategies -->
+            <div class="parameter-section">
+              <h3 class="text-lg font-semibold text-gray-700 mb-3">
+                Intervention Strategies
+              </h3>
+              <div class="space-y-3">
                 <div class="flex items-center">
                   <input
                     type="checkbox"
@@ -191,7 +429,7 @@
                   />
                   <label
                     for="socialDistancing"
-                    class="ml-2 block text-sm text-gray-700"
+                    class="ml-2 text-sm text-gray-700"
                     >Social Distancing</label
                   >
                 </div>
@@ -201,10 +439,8 @@
                     id="maskWearing"
                     class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                   />
-                  <label
-                    for="maskWearing"
-                    class="ml-2 block text-sm text-gray-700"
-                    >Mask Wearing</label
+                  <label for="maskWearing" class="ml-2 text-sm text-gray-700"
+                    >Protective Equipment</label
                   >
                 </div>
                 <div class="flex items-center">
@@ -213,8 +449,8 @@
                     id="lockdown"
                     class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                   />
-                  <label for="lockdown" class="ml-2 block text-sm text-gray-700"
-                    >Lockdown</label
+                  <label for="lockdown" class="ml-2 text-sm text-gray-700"
+                    >Movement Restrictions</label
                   >
                 </div>
                 <div class="flex items-center">
@@ -223,42 +459,84 @@
                     id="vaccination"
                     class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                   />
-                  <label
-                    for="vaccination"
-                    class="ml-2 block text-sm text-gray-700"
-                    >Vaccination</label
+                  <label for="vaccination" class="ml-2 text-sm text-gray-700"
+                    >Vaccination/Prophylaxis</label
+                  >
+                </div>
+                <div class="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="quarantine"
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  />
+                  <label for="quarantine" class="ml-2 text-sm text-gray-700"
+                    >Quarantine</label
                   >
                 </div>
               </div>
             </div>
-            <div class="flex space-x-4">
-              <button
-                id="startBtn"
-                class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md transition duration-300"
-              >
-                Start
-              </button>
-              <button
-                id="pauseBtn"
-                class="flex-1 bg-yellow-500 hover:bg-yellow-600 text-white py-2 px-4 rounded-md transition duration-300"
-              >
-                Pause
-              </button>
-              <button
-                id="resetBtn"
-                class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-md transition duration-300"
-              >
-                Reset
-              </button>
-            </div>
           </div>
-          <div class="lg:col-span-2">
-            <div id="map"></div>
-            <div id="tooltip" class="tooltip" style="display: none"></div>
+
+          <!-- Control Buttons -->
+          <div class="flex justify-center space-x-4 mt-6">
+            <button
+              id="startBtn"
+              class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-6 rounded-md transition duration-300"
+            >
+              Start Simulation
+            </button>
+            <button
+              id="pauseBtn"
+              class="bg-yellow-500 hover:bg-yellow-600 text-white py-2 px-6 rounded-md transition duration-300"
+            >
+              Pause
+            </button>
+            <button
+              id="resetBtn"
+              class="bg-red-600 hover:bg-red-700 text-white py-2 px-6 rounded-md transition duration-300"
+            >
+              Reset
+            </button>
           </div>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Map Section -->
+        <div class="mb-8">
+          <h2 class="text-xl font-semibold text-gray-700 mb-4">
+            Simulation Map
+          </h2>
+          <div id="map"></div>
+          <div id="tooltip" class="tooltip" style="display: none"></div>
+        </div>
+
+        <!-- Current Time Display -->
+        <div class="mt-8 bg-white p-4 rounded-lg shadow">
+          <h3 class="text-lg font-semibold text-gray-700 mb-2">
+            Simulation Time
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="text-center">
+              <p class="text-sm text-gray-500">Day</p>
+              <p id="currentDay" class="text-xl font-semibold text-blue-600">
+                0
+              </p>
+            </div>
+            <div class="text-center">
+              <p class="text-sm text-gray-500">Time of Day</p>
+              <p id="currentTime" class="text-xl font-semibold text-green-600">
+                00:00
+              </p>
+            </div>
+            <div class="text-center">
+              <p class="text-sm text-gray-500">Period</p>
+              <p id="timePeriod" class="text-xl font-semibold text-orange-600">
+                Night
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           <div class="bg-white p-4 rounded-lg shadow">
             <h3 class="text-sm font-medium text-gray-500">Total Population</h3>
             <p
@@ -292,6 +570,12 @@
               0
             </p>
           </div>
+          <div class="bg-white p-4 rounded-lg shadow">
+            <h3 class="text-sm font-medium text-gray-500">Deceased</h3>
+            <p id="deceasedCount" class="text-2xl font-semibold text-gray-900">
+              0
+            </p>
+          </div>
         </div>
 
         <div class="mt-8">
@@ -321,6 +605,10 @@
             <div class="legend-item">
               <div class="legend-color bg-yellow-500"></div>
               <span class="text-sm">Vaccinated</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color bg-gray-900"></div>
+              <span class="text-sm">Deceased</span>
             </div>
 
             <div class="legend-item">
@@ -749,6 +1037,11 @@
 
       // Global simulation constants
       const SPEED_MULTIPLIER = 5; // make agents cover more distance per day
+      const HOURS_PER_DAY = 24;
+      const MINUTES_PER_HOUR = 60;
+      const SIMULATION_SPEED = 10; // minutes per simulation step
+      const STEPS_PER_DAY =
+        (HOURS_PER_DAY * MINUTES_PER_HOUR) / SIMULATION_SPEED; // 144 steps per day
 
       // Agent class
       class Agent {
@@ -757,25 +1050,60 @@
           this.lat = lat;
           this.lng = lng;
           this.age = age;
-
           this.constituency = constituency;
           this.isUrban = isUrban;
+
+          // Disease status tracking
           this.status = "susceptible";
           this.daysInfected = 0;
+          this.incubationTime = 0;
+          this.infectiousTime = 0;
+          this.symptomsTime = 0;
           this.recoveryTime = 0;
+          this.infectionTime = 0;
+          this.deathTime = null;
+
+          // Agent characteristics
+          this.geneticSusceptibility =
+            0.5 +
+            (Math.random() - 0.5) *
+              2 *
+              parseFloat(
+                document.getElementById("geneticSusceptibility")?.value || 0.2
+              );
+          this.comorbidities = this.determineComorbidities();
+          this.infectionSeverity = this.determineInfectionSeverity();
+          this.immunityLevel = Math.random(); // Natural immunity variation
+          this.transmissionMode = null;
+
+          // Movement and behavior
           this.household = null;
           this.workplace = null;
+          this.school = null;
+          this.currentDestination = null;
+          this.destinationType = "home";
           this.path = [];
           this.currentPathIndex = 0;
           this.speed = this.calculateSpeed();
-          this.color = this.determineColor();
-          this.comorbidities = this.determineComorbidities();
-          this.infectionSeverity = this.determineInfectionSeverity();
+          this.dailyContacts = this.calculateDailyContacts();
+          this.homeLocation = { lat, lng };
+
+          // Daily schedule and destinations
+          this.workLocation = this.determineWorkLocation();
+          this.schoolLocation = this.determineSchoolLocation();
+          this.dailySchedule = this.createDailySchedule();
+          this.currentActivity = "sleeping";
+          this.timeAtDestination = 0;
+          this.travelTime = 0;
+
+          // Intervention status
           this.isSocialDistancing = false;
           this.isWearingMask = false;
           this.isVaccinated = false;
-          this.dailyContacts = this.calculateDailyContacts();
-          this.homeLocation = { lat, lng };
+          this.isQuarantined = false;
+
+          // Visual representation
+          this.color = this.determineColor();
           this.marker = null;
         }
 
@@ -862,11 +1190,152 @@
         }
 
         determineColor() {
-          if (this.status === "infected") return "#EF4444";
-          if (this.status === "recovered") return "#10B981";
-          if (this.status === "vaccinated") return "#F59E0B";
+          if (this.status === "deceased") return "#1F2937"; // Dark gray for deceased
+          if (this.status === "infected") return "#EF4444"; // Red
+          if (this.status === "recovered") return "#10B981"; // Green
+          if (this.status === "vaccinated") return "#F59E0B"; // Yellow
+          return "#3B82F6"; // Blue for susceptible
+        }
 
-          return "#3B82F6";
+        determineWorkLocation() {
+          // Determine if agent should have a workplace based on age and employment
+          if (this.age < 16 || this.age > 65) return null;
+          if (this.age < 18 && Math.random() > 0.1) return null; // Most under 18 don't work
+          if (this.age >= 60 && Math.random() > 0.3) return null; // Some early retirement
+
+          // Create workplace location
+          const maxDistance = this.isUrban ? 0.1 : 0.05; // Urban workers travel farther
+          const workLat =
+            this.homeLocation.lat + (Math.random() - 0.5) * maxDistance;
+          const workLng =
+            this.homeLocation.lng + (Math.random() - 0.5) * maxDistance;
+
+          return {
+            lat: workLat,
+            lng: workLng,
+            type:
+              this.age >= 25
+                ? Math.random() > 0.7
+                  ? "office"
+                  : "retail"
+                : "retail",
+          };
+        }
+
+        determineSchoolLocation() {
+          // Determine if agent should attend school based on age
+          if (this.age < 4 || this.age > 25) return null;
+
+          let schoolType = "primary";
+          let maxDistance = 0.02; // Schools are usually closer to home
+
+          if (this.age >= 14 && this.age <= 18) {
+            schoolType = "secondary";
+            maxDistance = 0.05; // Secondary schools might be farther
+          } else if (this.age >= 19 && this.age <= 25 && Math.random() < 0.3) {
+            schoolType = "university";
+            maxDistance = this.isUrban ? 0.15 : 0.1; // Universities can be much farther
+          } else if (this.age >= 19) {
+            return null; // Most adults don't attend school
+          }
+
+          const schoolLat =
+            this.homeLocation.lat + (Math.random() - 0.5) * maxDistance;
+          const schoolLng =
+            this.homeLocation.lng + (Math.random() - 0.5) * maxDistance;
+
+          return {
+            lat: schoolLat,
+            lng: schoolLng,
+            type: schoolType,
+          };
+        }
+
+        createDailySchedule() {
+          const schedule = [];
+
+          if (this.schoolLocation) {
+            // Student schedule
+            schedule.push(
+              { time: 0, activity: "sleeping", location: "home" },
+              { time: 6, activity: "home", location: "home" },
+              { time: 7, activity: "traveling", destination: "school" },
+              { time: 8, activity: "school", location: "school" },
+              { time: 15, activity: "traveling", destination: "home" },
+              { time: 16, activity: "home", location: "home" },
+              { time: 18, activity: "social", location: "community" },
+              { time: 20, activity: "home", location: "home" },
+              { time: 22, activity: "sleeping", location: "home" }
+            );
+          } else if (this.workLocation) {
+            // Worker schedule
+            const workStart = this.isUrban ? 8 : 7; // Rural workers often start earlier
+            const workEnd = workStart + 8 + Math.floor(Math.random() * 2); // 8-9 hour workday
+
+            schedule.push(
+              { time: 0, activity: "sleeping", location: "home" },
+              { time: 6, activity: "home", location: "home" },
+              {
+                time: workStart - 1,
+                activity: "traveling",
+                destination: "work",
+              },
+              { time: workStart, activity: "work", location: "work" },
+              { time: workEnd, activity: "traveling", destination: "home" },
+              { time: workEnd + 1, activity: "home", location: "home" },
+              { time: 19, activity: "social", location: "community" },
+              { time: 21, activity: "home", location: "home" },
+              { time: 23, activity: "sleeping", location: "home" }
+            );
+          } else {
+            // Non-working adult/elderly/child schedule
+            schedule.push(
+              { time: 0, activity: "sleeping", location: "home" },
+              { time: 7, activity: "home", location: "home" },
+              { time: 10, activity: "social", location: "community" },
+              { time: 12, activity: "home", location: "home" },
+              { time: 15, activity: "social", location: "community" },
+              { time: 17, activity: "home", location: "home" },
+              { time: 22, activity: "sleeping", location: "home" }
+            );
+          }
+
+          return schedule;
+        }
+
+        getCurrentScheduleItem(timeOfDay) {
+          // Find the current activity based on time of day (0-23.99)
+          let currentItem = this.dailySchedule[0];
+
+          for (let i = 0; i < this.dailySchedule.length; i++) {
+            if (timeOfDay >= this.dailySchedule[i].time) {
+              currentItem = this.dailySchedule[i];
+            } else {
+              break;
+            }
+          }
+
+          return currentItem;
+        }
+
+        getDestinationLocation(destinationType) {
+          switch (destinationType) {
+            case "home":
+              return this.homeLocation;
+            case "work":
+              return this.workLocation;
+            case "school":
+              return this.schoolLocation;
+            case "community":
+              // Random nearby location for social activities
+              const distance = this.isUrban ? 0.03 : 0.02;
+              return {
+                lat: this.homeLocation.lat + (Math.random() - 0.5) * distance,
+                lng: this.homeLocation.lng + (Math.random() - 0.5) * distance,
+              };
+            default:
+              return this.homeLocation;
+          }
         }
 
         chooseNewTarget(roadNodes, roadEdges) {
@@ -970,44 +1439,145 @@
         }
 
         move(simulation) {
-          // Use simulation.roadNodes and simulation.roadEdges
-          if (!this.path.length || this.currentPathIndex >= this.path.length) {
-            if (simulation.roadNodes && simulation.roadEdges) {
-              this.chooseNewTarget(simulation.roadNodes, simulation.roadEdges);
-            } else {
-              return;
-            }
-          }
-          const target = this.path[this.currentPathIndex];
-          const dLat = target.lat - this.lat;
-          const dLng = target.lng - this.lng;
-          const distance = Math.sqrt(dLat * dLat + dLng * dLng);
-          if (distance < 0.0005) {
-            this.lat = target.lat;
-            this.lng = target.lng;
-            this.currentPathIndex++;
-            if (this.currentPathIndex >= this.path.length) {
-              if (Math.random() < 0.05) {
-                if (simulation.roadNodes && simulation.roadEdges) {
-                  this.chooseNewTarget(
-                    simulation.roadNodes,
-                    simulation.roadEdges
-                  );
-                }
+          // Skip movement for deceased agents
+          if (this.status === "deceased") return;
+
+          // Calculate current time of day (0-24 hours)
+          const timeOfDay =
+            (simulation.currentStep % STEPS_PER_DAY) * (24 / STEPS_PER_DAY);
+
+          // Get current scheduled activity
+          const scheduleItem = this.getCurrentScheduleItem(timeOfDay);
+
+          // Check if we need to change destination
+          if (
+            scheduleItem.location !== this.destinationType ||
+            (scheduleItem.destination &&
+              scheduleItem.destination !== this.destinationType)
+          ) {
+            const newDestination =
+              scheduleItem.destination || scheduleItem.location;
+            if (newDestination !== this.destinationType) {
+              this.destinationType = newDestination;
+              this.currentDestination =
+                this.getDestinationLocation(newDestination);
+              this.timeAtDestination = 0;
+
+              // Set new path to destination
+              if (
+                simulation.roadNodes &&
+                simulation.roadEdges &&
+                this.currentDestination
+              ) {
+                this.setNewDestination(
+                  this.currentDestination,
+                  simulation.roadNodes,
+                  simulation.roadEdges
+                );
               }
-              return;
             }
-          } else {
-            const speed =
-              this.speed *
-              (parseFloat(document.getElementById("mobility").value) / 0.5);
-            this.lat += (dLat / distance) * speed;
-            this.lng += (dLng / distance) * speed;
           }
+
+          // Move along current path
+          if (
+            this.path.length > 0 &&
+            this.currentPathIndex < this.path.length
+          ) {
+            this.moveAlongPath(simulation);
+          } else {
+            // At destination - stay there and update activity
+            this.currentActivity = scheduleItem.activity;
+            this.timeAtDestination++;
+
+            // Occasional random movement within destination area for social activities
+            if (this.currentActivity === "social" && Math.random() < 0.1) {
+              this.randomLocalMovement();
+            }
+          }
+
+          // Update visual representation
           if (this.marker) {
             this.marker.setLatLng([this.lat, this.lng]);
             this.marker.setStyle({ fillColor: this.color });
           }
+        }
+
+        setNewDestination(destination, roadNodes, roadEdges) {
+          const snapToNode = (lat, lng, nodes) => {
+            let minDist = Infinity,
+              nearest = nodes[0];
+            for (const n of nodes) {
+              const d = Math.pow(lat - n.lat, 2) + Math.pow(lng - n.lng, 2);
+              if (d < minDist) {
+                minDist = d;
+                nearest = n;
+              }
+            }
+            return nearest;
+          };
+
+          const startNode = snapToNode(this.lat, this.lng, roadNodes);
+          const endNode = snapToNode(
+            destination.lat,
+            destination.lng,
+            roadNodes
+          );
+          this.path = this.findPath(startNode, endNode, roadNodes, roadEdges);
+          if (!this.path.length) this.path = [destination];
+          this.currentPathIndex = 0;
+        }
+
+        moveAlongPath(simulation) {
+          const target = this.path[this.currentPathIndex];
+          const dLat = target.lat - this.lat;
+          const dLng = target.lng - this.lng;
+          const distance = Math.sqrt(dLat * dLat + dLng * dLng);
+
+          if (distance < 0.0001) {
+            // Smaller threshold for more precise movement
+            this.lat = target.lat;
+            this.lng = target.lng;
+            this.currentPathIndex++;
+
+            // Check if we've reached the final destination
+            if (this.currentPathIndex >= this.path.length) {
+              this.path = [];
+              this.currentPathIndex = 0;
+            }
+          } else {
+            // Move towards target with realistic speed
+            const baseSpeed =
+              this.speed *
+              (parseFloat(document.getElementById("mobility").value) / 0.5);
+
+            // Adjust speed based on activity and time of day
+            let speedMultiplier = 1.0;
+            const timeOfDay =
+              (simulation.currentStep % STEPS_PER_DAY) * (24 / STEPS_PER_DAY);
+
+            // Slower movement at night
+            if (timeOfDay < 6 || timeOfDay > 22) speedMultiplier *= 0.3;
+
+            // Faster movement when commuting
+            if (this.currentActivity === "traveling") speedMultiplier *= 1.5;
+
+            // Slower movement for elderly
+            if (this.age > 65) speedMultiplier *= 0.7;
+
+            // Slower movement when sick
+            if (this.status === "infected") speedMultiplier *= 0.8;
+
+            const actualSpeed = baseSpeed * speedMultiplier;
+            this.lat += (dLat / distance) * actualSpeed;
+            this.lng += (dLng / distance) * actualSpeed;
+          }
+        }
+
+        randomLocalMovement() {
+          // Small random movement for social interactions
+          const variation = 0.001;
+          this.lat += (Math.random() - 0.5) * variation;
+          this.lng += (Math.random() - 0.5) * variation;
         }
 
         applyInterventions(interventionParams) {
@@ -1058,12 +1628,103 @@
           let probability = parseFloat(
             document.getElementById("transmissionRate").value
           );
+
+          // Apply genetic susceptibility
+          probability *=
+            (this.geneticSusceptibility + targetAgent.geneticSusceptibility) /
+            2;
+
+          // Apply transmission mode modifiers
+          const transmissionModes = this.getSelectedTransmissionModes();
+          let modeMultiplier = 1.0;
+
+          if (transmissionModes.airborne) modeMultiplier *= 1.2;
+          if (transmissionModes.contact) modeMultiplier *= 1.1;
+          if (transmissionModes.vector) modeMultiplier *= 0.8; // Depends on vector presence
+          if (transmissionModes.waterborne) modeMultiplier *= 0.9; // Depends on water quality
+          if (transmissionModes.sexual) modeMultiplier *= 0.3; // Specific contact required
+
+          probability *= modeMultiplier;
+
+          // Apply intervention effects
           if (this.isWearingMask || targetAgent.isWearingMask)
-            probability *= 0.5;
+            probability *= 0.4;
           if (this.isSocialDistancing || targetAgent.isSocialDistancing)
-            probability *= 0.7;
-          if (targetAgent.isVaccinated) probability *= 0.3;
-          return probability;
+            probability *= 0.6;
+          if (targetAgent.isVaccinated) probability *= 0.2;
+          if (targetAgent.isQuarantined) probability *= 0.1;
+
+          // Environmental factors
+          const environmentalFactor = parseFloat(
+            document.getElementById("environmentalFactor")?.value || 0.1
+          );
+          probability *= 1 + environmentalFactor * (Math.random() - 0.5);
+
+          return Math.max(0, Math.min(1, probability));
+        }
+
+        getSelectedTransmissionModes() {
+          return {
+            airborne:
+              document.getElementById("airborneTransmission")?.checked || false,
+            contact:
+              document.getElementById("contactTransmission")?.checked || false,
+            vector:
+              document.getElementById("vectorTransmission")?.checked || false,
+            waterborne:
+              document.getElementById("waterborneTransmission")?.checked ||
+              false,
+            sexual:
+              document.getElementById("sexualTransmission")?.checked || false,
+          };
+        }
+
+        calculateDeathProbability() {
+          if (this.status !== "infected") return 0;
+
+          let baseFatalityRate =
+            parseFloat(
+              document.getElementById("baseFatalityRate")?.value || 2.0
+            ) / 100;
+
+          // Age-based mortality multiplier
+          let ageMultiplier = 1.0;
+          if (this.age < 1) ageMultiplier = 3.0;
+          else if (this.age < 5) ageMultiplier = 1.5;
+          else if (this.age >= 65) ageMultiplier = 5.0;
+          else if (this.age >= 80) ageMultiplier = 10.0;
+
+          // Comorbidity multiplier
+          let comorbidityMultiplier = 1.0;
+          if (this.comorbidities.includes("diabetes"))
+            comorbidityMultiplier *= 2.0;
+          if (this.comorbidities.includes("hypertension"))
+            comorbidityMultiplier *= 1.8;
+          if (this.comorbidities.includes("hiv")) comorbidityMultiplier *= 3.0;
+          if (this.comorbidities.includes("tuberculosis"))
+            comorbidityMultiplier *= 2.5;
+
+          // Genetic susceptibility
+          let geneticMultiplier = 0.5 + this.geneticSusceptibility;
+
+          // Disease progression (higher risk later in infection)
+          let progressionMultiplier = 1.0;
+          if (this.daysInfected > 7) progressionMultiplier = 1.5;
+          if (this.daysInfected > 14) progressionMultiplier = 2.0;
+
+          // Urban vs rural healthcare access
+          let healthcareMultiplier = this.isUrban ? 0.7 : 1.3;
+
+          let finalProbability =
+            baseFatalityRate *
+            ageMultiplier *
+            comorbidityMultiplier *
+            geneticMultiplier *
+            progressionMultiplier *
+            healthcareMultiplier;
+
+          // Daily probability (convert from total probability)
+          return finalProbability / 30; // Spread over average infection period
         }
 
         infect(recoveryTime) {
@@ -1071,7 +1732,23 @@
             this.status = "infected";
             this.color = this.determineColor();
             this.daysInfected = 0;
+            this.incubationTime = parseInt(
+              document.getElementById("incubationPeriod")?.value || 5
+            );
+            this.infectiousTime = 0;
+            this.symptomsTime = 0;
             this.recoveryTime = recoveryTime * (1 + Math.random() * 0.5);
+
+            // Determine transmission mode
+            const modes = this.getSelectedTransmissionModes();
+            const activeModes = Object.keys(modes).filter(
+              (mode) => modes[mode]
+            );
+            if (activeModes.length > 0) {
+              this.transmissionMode =
+                activeModes[Math.floor(Math.random() * activeModes.length)];
+            }
+
             if (this.infectionSeverity === "severe") this.recoveryTime *= 1.5;
             if (this.marker) this.marker.setStyle({ fillColor: this.color });
           }
@@ -1084,6 +1761,7 @@
           this.agents = [];
           this.isRunning = false;
           this.day = 0;
+          this.currentStep = 0; // Track simulation steps for time of day
           this.history = [];
           this.chart = null;
           this.map = null;
@@ -1197,6 +1875,7 @@
         }
 
         initializeControls() {
+          // Basic parameters
           document
             .getElementById("populationSize")
             .addEventListener("input", (e) => {
@@ -1209,10 +1888,28 @@
               document.getElementById("initialInfectedValue").textContent =
                 e.target.value;
             });
+          document.getElementById("mobility").addEventListener("input", (e) => {
+            document.getElementById("mobilityValue").textContent =
+              e.target.value;
+          });
+
+          // Disease characteristics
           document
             .getElementById("transmissionRate")
             .addEventListener("input", (e) => {
               document.getElementById("transmissionRateValue").textContent =
+                e.target.value;
+            });
+          document
+            .getElementById("incubationPeriod")
+            .addEventListener("input", (e) => {
+              document.getElementById("incubationPeriodValue").textContent =
+                e.target.value;
+            });
+          document
+            .getElementById("infectiousPeriod")
+            .addEventListener("input", (e) => {
+              document.getElementById("infectiousPeriodValue").textContent =
                 e.target.value;
             });
           document
@@ -1221,11 +1918,35 @@
               document.getElementById("recoveryTimeValue").textContent =
                 e.target.value;
             });
-          document.getElementById("mobility").addEventListener("input", (e) => {
-            document.getElementById("mobilityValue").textContent =
-              e.target.value;
-          });
+          document
+            .getElementById("baseFatalityRate")
+            .addEventListener("input", (e) => {
+              document.getElementById("baseFatalityRateValue").textContent =
+                e.target.value;
+            });
 
+          // Genetic and environmental factors
+          document
+            .getElementById("geneticSusceptibility")
+            .addEventListener("input", (e) => {
+              document.getElementById(
+                "geneticSusceptibilityValue"
+              ).textContent = e.target.value;
+            });
+          document
+            .getElementById("environmentalFactor")
+            .addEventListener("input", (e) => {
+              document.getElementById("environmentalFactorValue").textContent =
+                e.target.value;
+            });
+          document
+            .getElementById("seasonalVariation")
+            .addEventListener("input", (e) => {
+              document.getElementById("seasonalVariationValue").textContent =
+                e.target.value;
+            });
+
+          // Control buttons
           document.getElementById("startBtn").addEventListener("click", () => {
             if (!this.isRunning) {
               this.isRunning = true;
@@ -1241,6 +1962,7 @@
             this.reset();
           });
 
+          // Enhanced tooltip with disease information
           this.map.on("mousemove", (e) => {
             const tooltip = document.getElementById("tooltip");
             let showTooltip = false;
@@ -1254,22 +1976,42 @@
                 tooltip.style.display = "block";
                 tooltip.style.left = `${e.containerPoint.x + 15}px`;
                 tooltip.style.top = `${e.containerPoint.y + 15}px`;
+
                 let statusText =
                   agent.status.charAt(0).toUpperCase() + agent.status.slice(1);
                 if (agent.isVaccinated && agent.status !== "vaccinated")
                   statusText += " (Vaccinated)";
+                if (agent.isQuarantined) statusText += " (Quarantined)";
+
                 tooltip.innerHTML = `
                   <div class="font-semibold">Agent #${agent.id}</div>
                   <div>Status: <span class="font-medium" style="color: ${
                     agent.color
                   }">${statusText}</span></div>
                   <div>Age: ${agent.age}</div>
-                  <div>Location: ${agent.county} (${
+                  <div>Location: ${agent.constituency} (${
                   agent.isUrban ? "Urban" : "Rural"
                 })</div>
+                  <div>Current Activity: ${
+                    agent.currentActivity || "unknown"
+                  }</div>
+                  <div>Destination: ${agent.destinationType || "home"}</div>
                   <div>Comorbidities: ${
                     agent.comorbidities.join(", ") || "None"
                   }</div>
+                  <div>Genetic Susceptibility: ${agent.geneticSusceptibility.toFixed(
+                    2
+                  )}</div>
+                  ${
+                    agent.status === "infected"
+                      ? `<div>Days Infected: ${agent.daysInfected}</div>`
+                      : ""
+                  }
+                  ${
+                    agent.transmissionMode
+                      ? `<div>Transmission: ${agent.transmissionMode}</div>`
+                      : ""
+                  }
                   <div>Daily Contacts: ~${agent.dailyContacts}</div>
                 `;
                 showTooltip = true;
@@ -1311,6 +2053,14 @@
                   data: [],
                   borderColor: "#10B981",
                   backgroundColor: "rgba(16, 185, 129, 0.1)",
+                  tension: 0.1,
+                  fill: true,
+                },
+                {
+                  label: "Deceased",
+                  data: [],
+                  borderColor: "#1F2937",
+                  backgroundColor: "rgba(31, 41, 55, 0.1)",
                   tension: 0.1,
                   fill: true,
                 },
@@ -1564,18 +2314,45 @@
         update() {
           if (!this.isRunning) return;
 
-          this.day++;
+          this.currentStep++;
+
+          // Update day counter (every STEPS_PER_DAY steps = 1 day)
+          const newDay = Math.floor(this.currentStep / STEPS_PER_DAY);
+          const dayChanged = newDay > this.day;
+          this.day = newDay;
+
           const interventionParams = {
             socialDistancing:
               document.getElementById("socialDistancing").checked,
             maskWearing: document.getElementById("maskWearing").checked,
             lockdown: document.getElementById("lockdown").checked,
             vaccination: document.getElementById("vaccination").checked,
+            quarantine: document.getElementById("quarantine")?.checked || false,
           };
 
           for (const agent of this.agents) {
-            if (agent.status === "infected") {
+            // Skip processing for deceased agents
+            if (agent.status === "deceased") continue;
+
+            // Only update disease progression once per day
+            if (dayChanged && agent.status === "infected") {
               agent.daysInfected++;
+              agent.infectionTime++;
+              agent.symptomsTime++;
+              agent.infectiousTime++;
+
+              // Death probability calculation (daily check)
+              const deathProb = agent.calculateDeathProbability();
+              if (Math.random() < deathProb) {
+                agent.status = "deceased";
+                agent.deathTime = this.day;
+                agent.color = agent.determineColor();
+                if (agent.marker)
+                  agent.marker.setStyle({ fillColor: agent.color });
+                continue; // Skip further processing for deceased agents
+              }
+
+              // Recovery logic (daily check)
               if (agent.daysInfected >= agent.recoveryTime) {
                 agent.status = "recovered";
                 agent.color = agent.determineColor();
@@ -1583,27 +2360,35 @@
                   agent.marker.setStyle({ fillColor: agent.color });
               }
             }
+
+            // Apply interventions and movement (every step for realistic movement)
             agent.applyInterventions(interventionParams);
             agent.move(this);
-            agent.spreadInfection(this.agents, interventionParams, this.map);
+
+            // Disease transmission (check every few steps, not every step)
+            if (agent.status === "infected" && this.currentStep % 5 === 0) {
+              agent.spreadInfection(this.agents, interventionParams, this.map);
+            }
           }
 
-          this.updateStats();
-          this.history.push(this.getStatusCounts());
-          if (this.day % 5 === 0 || this.day === 1) this.updateChart();
+          // Update statistics and charts less frequently
+          if (this.currentStep % 10 === 0) {
+            this.updateStats();
+          }
 
-          // Optional: Log to Flask/MongoDB
-          // fetch("https://0c5f-2c0f-2a80-233d-d710-9d91-743d-d9c4-149d.ngrok-free.app/log", {
-          //   method: "POST",
-          //   headers: { "Content-Type": "application/json" },
-          //   body: JSON.stringify(this.getStatusCounts())
-          // }).catch(err => console.error("Log failed:", err));
+          if (dayChanged) {
+            this.history.push(this.getStatusCounts());
+            this.updateChart();
+          }
         }
 
         animate() {
           if (!this.isRunning) return;
           this.update();
-          requestAnimationFrame(() => this.animate());
+          // Slower animation speed for more realistic time passage
+          setTimeout(() => {
+            requestAnimationFrame(() => this.animate());
+          }, 100); // 100ms delay between steps (about 10 steps per second)
         }
 
         updateStats() {
@@ -1616,12 +2401,34 @@
             counts.infected;
           document.getElementById("recoveredCount").textContent =
             counts.recovered;
+          document.getElementById("deceasedCount").textContent =
+            counts.deceased;
+
+          // Update time display
+          const timeOfDay =
+            (this.currentStep % STEPS_PER_DAY) * (24 / STEPS_PER_DAY);
+          const hours = Math.floor(timeOfDay);
+          const minutes = Math.floor((timeOfDay - hours) * 60);
+
+          document.getElementById("currentDay").textContent = this.day;
+          document.getElementById("currentTime").textContent = `${hours
+            .toString()
+            .padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`;
+
+          // Determine time period
+          let period = "Night";
+          if (hours >= 6 && hours < 12) period = "Morning";
+          else if (hours >= 12 && hours < 18) period = "Afternoon";
+          else if (hours >= 18 && hours < 22) period = "Evening";
+
+          document.getElementById("timePeriod").textContent = period;
         }
 
         getStatusCounts() {
           let susceptible = 0,
             infected = 0,
-            recovered = 0;
+            recovered = 0,
+            deceased = 0;
           for (const agent of this.agents) {
             if (agent.status === "susceptible") susceptible++;
             else if (agent.status === "infected") infected++;
@@ -1630,8 +2437,9 @@
               agent.status === "vaccinated"
             )
               recovered++;
+            else if (agent.status === "deceased") deceased++;
           }
-          return { susceptible, infected, recovered };
+          return { susceptible, infected, recovered, deceased };
         }
 
         updateChart() {
@@ -1642,10 +2450,13 @@
           const susceptibleData = this.history.map((day) => day.susceptible);
           const infectedData = this.history.map((day) => day.infected);
           const recoveredData = this.history.map((day) => day.recovered);
+          const deceasedData = this.history.map((day) => day.deceased);
+
           this.chart.data.labels = labels;
           this.chart.data.datasets[0].data = susceptibleData;
           this.chart.data.datasets[1].data = infectedData;
           this.chart.data.datasets[2].data = recoveredData;
+          this.chart.data.datasets[3].data = deceasedData;
           this.chart.update();
         }
 
@@ -1654,6 +2465,7 @@
           this.initializePopulation();
           this.history = [];
           this.day = 0;
+          this.currentStep = 0;
           this.updateChart();
         }
       }

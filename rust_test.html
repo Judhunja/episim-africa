@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rust Disease Simulation - Test</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .status {
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+      }
+      .success {
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+      }
+      .error {
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+      }
+      .info {
+        background-color: #d1ecf1;
+        border: 1px solid #bee5eb;
+      }
+      button {
+        padding: 10px 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .start {
+        background-color: #28a745;
+        color: white;
+      }
+      .stop {
+        background-color: #dc3545;
+        color: white;
+      }
+      #output {
+        font-family: monospace;
+        background-color: #f8f9fa;
+        padding: 10px;
+        border-radius: 5px;
+        white-space: pre-wrap;
+        max-height: 400px;
+        overflow-y: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🦠 Rust Disease Simulation - Debug Test</h1>
+
+    <div id="status" class="status info">Loading WebAssembly module...</div>
+
+    <div>
+      <button id="testBtn" class="start" disabled>Test Simulation</button>
+      <button id="clearBtn" class="stop">Clear Output</button>
+    </div>
+
+    <h3>Debug Output:</h3>
+    <div id="output"></div>
+
+    <script type="module">
+      let output = document.getElementById("output");
+      let status = document.getElementById("status");
+      let testBtn = document.getElementById("testBtn");
+
+      function log(message) {
+        console.log(message);
+        output.textContent +=
+          new Date().toLocaleTimeString() + ": " + message + "\n";
+        output.scrollTop = output.scrollHeight;
+      }
+
+      function setStatus(message, type) {
+        status.textContent = message;
+        status.className = "status " + type;
+      }
+
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        output.textContent = "";
+      });
+
+      async function loadWasm() {
+        try {
+          log("Attempting to load WebAssembly module...");
+
+          // Import the module
+          const { default: init, Simulation } = await import(
+            "./rust_episim/pkg/rust_episim.js"
+          );
+
+          log("JavaScript module loaded successfully");
+
+          // Initialize the WebAssembly module
+          await init();
+
+          log("WebAssembly module initialized successfully");
+          setStatus("WebAssembly module loaded successfully!", "success");
+
+          // Enable test button
+          testBtn.disabled = false;
+
+          // Set up test button
+          testBtn.addEventListener("click", () => testSimulation(Simulation));
+        } catch (error) {
+          log("Error loading WebAssembly: " + error.message);
+          log("Error stack: " + error.stack);
+          setStatus(
+            "Failed to load WebAssembly module: " + error.message,
+            "error"
+          );
+        }
+      }
+
+      function testSimulation(Simulation) {
+        try {
+          log("Creating simulation with 100 agents, 5 initially infected...");
+
+          const simulation = new Simulation(100, 5);
+          log("Simulation created successfully");
+
+          // Test getting initial state
+          log("Getting initial agents...");
+          const agents = simulation.get_agents();
+          log(
+            "Agents retrieved: " + (agents ? agents.length : "null") + " agents"
+          );
+
+          log("Getting initial hospitals...");
+          const hospitals = simulation.get_hospitals();
+          log(
+            "Hospitals retrieved: " +
+              (hospitals ? hospitals.length : "null") +
+              " hospitals"
+          );
+
+          log("Getting initial status counts...");
+          const statusCounts = simulation.get_status_counts();
+          log("Status counts: " + JSON.stringify(statusCounts));
+
+          log("Getting current day...");
+          const day = simulation.get_day();
+          log("Current day: " + day);
+
+          // Test updating simulation
+          log("Testing parameter update...");
+          const params = {
+            transmission_rate: 0.05,
+            mobility: 0.7,
+            social_distancing: false,
+            mask_wearing: false,
+            vaccination: false,
+          };
+          simulation.update_parameters(params);
+          log("Parameters updated successfully");
+
+          // Run a few simulation steps
+          log("Running 5 simulation steps...");
+          for (let i = 0; i < 5; i++) {
+            simulation.update();
+            const counts = simulation.get_status_counts();
+            log(
+              `Step ${i + 1}: Susceptible: ${counts.susceptible}, Infected: ${
+                counts.infected
+              }, Recovered: ${counts.recovered}`
+            );
+          }
+
+          log("Simulation test completed successfully!");
+          setStatus("Simulation test completed successfully!", "success");
+        } catch (error) {
+          log("Error during simulation test: " + error.message);
+          log("Error stack: " + error.stack);
+          setStatus("Simulation test failed: " + error.message, "error");
+        }
+      }
+
+      // Start loading
+      loadWasm();
+    </script>
+  </body>
+</html>

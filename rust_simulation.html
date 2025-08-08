@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rust Disease Simulation - Enhanced Performance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
+    />
+    <style>
+      #map {
+        height: 600px;
+        width: 100%;
+        border-radius: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .controls {
+        background: white;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        margin-bottom: 1rem;
+      }
+      .chart-container {
+        background: white;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        margin-bottom: 1rem;
+        height: 300px;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+    <div class="container mx-auto px-4 py-8">
+      <h1 class="text-4xl font-bold text-center mb-8 text-blue-600">
+        🦠 Rust Disease Simulation - Enhanced Performance
+      </h1>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Map -->
+        <div class="lg:col-span-2">
+          <div class="bg-white rounded-lg shadow-lg p-4">
+            <div id="map"></div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="space-y-4">
+          <div class="controls">
+            <h3 class="text-lg font-semibold mb-4">Simulation Controls</h3>
+
+            <div class="space-y-3">
+              <div>
+                <label class="block text-sm font-medium mb-1"
+                  >Population Size</label
+                >
+                <input
+                  type="number"
+                  id="populationSize"
+                  value="1000"
+                  min="100"
+                  max="5000"
+                  class="w-full p-2 border rounded"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium mb-1"
+                  >Initial Infected</label
+                >
+                <input
+                  type="number"
+                  id="initialInfected"
+                  value="10"
+                  min="1"
+                  max="100"
+                  class="w-full p-2 border rounded"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium mb-1"
+                  >Transmission Rate (%)</label
+                >
+                <input
+                  type="range"
+                  id="transmissionRate"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  value="3"
+                  class="w-full"
+                />
+                <span id="transmissionRateValue">3%</span>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium mb-1"
+                  >Mobility Factor</label
+                >
+                <input
+                  type="range"
+                  id="mobility"
+                  min="0"
+                  max="1"
+                  step="0.1"
+                  value="0.5"
+                  class="w-full"
+                />
+                <span id="mobilityValue">0.5</span>
+              </div>
+
+              <div class="space-y-2">
+                <label class="flex items-center">
+                  <input type="checkbox" id="socialDistancing" class="mr-2" />
+                  Social Distancing
+                </label>
+                <label class="flex items-center">
+                  <input type="checkbox" id="maskWearing" class="mr-2" />
+                  Mask Wearing
+                </label>
+                <label class="flex items-center">
+                  <input type="checkbox" id="vaccination" class="mr-2" />
+                  Vaccination Campaign
+                </label>
+              </div>
+
+              <button
+                id="startBtn"
+                class="w-full bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600"
+                disabled
+              >
+                Start Simulation
+              </button>
+              <button
+                id="pauseBtn"
+                class="w-full bg-yellow-500 text-white py-2 px-4 rounded hover:bg-yellow-600"
+                disabled
+              >
+                Pause
+              </button>
+              <button
+                id="resetBtn"
+                class="w-full bg-red-500 text-white py-2 px-4 rounded hover:bg-red-600"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Statistics -->
+          <div class="controls">
+            <h3 class="text-lg font-semibold mb-4">Statistics</h3>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between">
+                <span>Day:</span>
+                <span id="currentDay">0</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-blue-600">Susceptible:</span>
+                <span id="susceptibleCount">0</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-yellow-600">Infected:</span>
+                <span id="infectedCount">0</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-green-600">Recovered:</span>
+                <span id="recoveredCount">0</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-black">Deceased:</span>
+                <span id="deceasedCount">0</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-purple-600">Vaccinated:</span>
+                <span id="vaccinatedCount">0</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-red-600">Hospitalized:</span>
+                <span id="hospitalizedCount">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+        <div class="chart-container">
+          <canvas id="epidemicChart"></canvas>
+        </div>
+        <div class="chart-container">
+          <canvas id="hospitalChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import init, { Simulation } from "./rust_episim/pkg/rust_episim.js";
+
+      let simulation = null;
+      let map = null;
+      let agentMarkers = [];
+      let hospitalMarkers = [];
+      let animationId = null;
+      let isRunning = false;
+      let epidemicChart = null;
+      let hospitalChart = null;
+
+      // Initialize the application
+      async function initApp() {
+        try {
+          console.log("Loading WebAssembly module...");
+          await init();
+          console.log("Rust WebAssembly module loaded successfully!");
+
+          initializeMap();
+          initializeCharts();
+          setupEventListeners();
+          setupControls();
+
+          // Enable start button
+          document.getElementById("startBtn").disabled = false;
+        } catch (error) {
+          console.error("Failed to initialize:", error);
+          alert("Failed to load WebAssembly module: " + error.message);
+        }
+      }
+
+      function initializeMap() {
+        map = L.map("map").setView([-1.286389, 36.817223], 7);
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "© OpenStreetMap contributors",
+        }).addTo(map);
+      }
+
+      function initializeCharts() {
+        // Epidemic progression chart
+        const epidemicCtx = document
+          .getElementById("epidemicChart")
+          .getContext("2d");
+        epidemicChart = new Chart(epidemicCtx, {
+          type: "line",
+          data: {
+            labels: [],
+            datasets: [
+              {
+                label: "Susceptible",
+                data: [],
+                borderColor: "rgb(59, 130, 246)",
+                backgroundColor: "rgba(59, 130, 246, 0.1)",
+                tension: 0.1,
+              },
+              {
+                label: "Infected",
+                data: [],
+                borderColor: "rgb(245, 158, 11)",
+                backgroundColor: "rgba(245, 158, 11, 0.1)",
+                tension: 0.1,
+              },
+              {
+                label: "Recovered",
+                data: [],
+                borderColor: "rgb(34, 197, 94)",
+                backgroundColor: "rgba(34, 197, 94, 0.1)",
+                tension: 0.1,
+              },
+              {
+                label: "Deceased",
+                data: [],
+                borderColor: "rgb(107, 114, 128)",
+                backgroundColor: "rgba(107, 114, 128, 0.1)",
+                tension: 0.1,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              title: {
+                display: true,
+                text: "Disease Progression Over Time",
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+              },
+            },
+          },
+        });
+
+        // Hospital utilization chart
+        const hospitalCtx = document
+          .getElementById("hospitalChart")
+          .getContext("2d");
+        hospitalChart = new Chart(hospitalCtx, {
+          type: "bar",
+          data: {
+            labels: [],
+            datasets: [
+              {
+                label: "Occupied Beds",
+                data: [],
+                backgroundColor: "rgba(239, 68, 68, 0.8)",
+                borderColor: "rgb(239, 68, 68)",
+                borderWidth: 1,
+              },
+              {
+                label: "Available Beds",
+                data: [],
+                backgroundColor: "rgba(34, 197, 94, 0.8)",
+                borderColor: "rgb(34, 197, 94)",
+                borderWidth: 1,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              title: {
+                display: true,
+                text: "Hospital Bed Utilization",
+              },
+            },
+            scales: {
+              x: {
+                stacked: true,
+              },
+              y: {
+                stacked: true,
+                beginAtZero: true,
+              },
+            },
+          },
+        });
+      }
+
+      function setupEventListeners() {
+        document
+          .getElementById("startBtn")
+          .addEventListener("click", startSimulation);
+        document
+          .getElementById("pauseBtn")
+          .addEventListener("click", pauseSimulation);
+        document
+          .getElementById("resetBtn")
+          .addEventListener("click", resetSimulation);
+
+        document
+          .getElementById("transmissionRate")
+          .addEventListener("input", (e) => {
+            document.getElementById("transmissionRateValue").textContent =
+              e.target.value + "%";
+          });
+
+        document.getElementById("mobility").addEventListener("input", (e) => {
+          document.getElementById("mobilityValue").textContent = e.target.value;
+        });
+      }
+
+      function setupControls() {
+        // Initialize slider displays
+        document.getElementById("transmissionRateValue").textContent =
+          document.getElementById("transmissionRate").value + "%";
+        document.getElementById("mobilityValue").textContent =
+          document.getElementById("mobility").value;
+      }
+
+      function startSimulation() {
+        if (simulation && isRunning) return;
+
+        try {
+          const populationSize = parseInt(
+            document.getElementById("populationSize").value
+          );
+          const initialInfected = parseInt(
+            document.getElementById("initialInfected").value
+          );
+
+          console.log(
+            `Creating simulation with ${populationSize} agents, ${initialInfected} initially infected`
+          );
+
+          simulation = new Simulation(populationSize, initialInfected);
+          console.log("Rust simulation created successfully!");
+
+          // Test initial data retrieval
+          const initialAgents = simulation.get_agents();
+          const initialHospitals = simulation.get_hospitals();
+          const initialCounts = simulation.get_status_counts();
+
+          console.log(
+            "Initial agents:",
+            initialAgents ? initialAgents.length : "null"
+          );
+          console.log(
+            "Initial hospitals:",
+            initialHospitals ? initialHospitals.length : "null"
+          );
+          console.log("Initial counts:", initialCounts);
+
+          isRunning = true;
+          document.getElementById("startBtn").disabled = true;
+          document.getElementById("pauseBtn").disabled = false;
+
+          animate();
+        } catch (error) {
+          console.error("Error creating simulation:", error);
+          alert(
+            "Error starting simulation: " +
+              error.message +
+              "\n\nCheck the browser console for more details."
+          );
+        }
+      }
+
+      function pauseSimulation() {
+        isRunning = false;
+        if (animationId) {
+          cancelAnimationFrame(animationId);
+        }
+        document.getElementById("startBtn").disabled = false;
+        document.getElementById("pauseBtn").disabled = true;
+      }
+
+      function resetSimulation() {
+        pauseSimulation();
+
+        // Clear markers
+        agentMarkers.forEach((marker) => map.removeLayer(marker));
+        hospitalMarkers.forEach((marker) => map.removeLayer(marker));
+        agentMarkers = [];
+        hospitalMarkers = [];
+
+        // Reset charts
+        epidemicChart.data.labels = [];
+        epidemicChart.data.datasets.forEach((dataset) => (dataset.data = []));
+        epidemicChart.update();
+
+        hospitalChart.data.labels = [];
+        hospitalChart.data.datasets.forEach((dataset) => (dataset.data = []));
+        hospitalChart.update();
+
+        // Reset statistics
+        updateStatistics({
+          day: 0,
+          susceptible: 0,
+          infected: 0,
+          recovered: 0,
+          deceased: 0,
+          vaccinated: 0,
+          hospitalized: 0,
+        });
+
+        simulation = null;
+      }
+
+      function animate() {
+        if (!isRunning || !simulation) return;
+
+        try {
+          // Update simulation parameters
+          const params = {
+            transmission_rate:
+              parseFloat(document.getElementById("transmissionRate").value) /
+              100,
+            mobility: parseFloat(document.getElementById("mobility").value),
+            social_distancing:
+              document.getElementById("socialDistancing").checked,
+            mask_wearing: document.getElementById("maskWearing").checked,
+            vaccination: document.getElementById("vaccination").checked,
+          };
+
+          // Update parameters
+          simulation.update_parameters(params);
+
+          // Step the simulation
+          simulation.update();
+
+          // Get current state
+          const agents = simulation.get_agents();
+          const hospitals = simulation.get_hospitals();
+          const statusCounts = simulation.get_status_counts();
+          const currentDay = simulation.get_day();
+
+          // Create stats object with day
+          const stats = {
+            day: currentDay,
+            susceptible: statusCounts.susceptible,
+            infected: statusCounts.infected,
+            recovered: statusCounts.recovered,
+            deceased: statusCounts.deceased,
+            vaccinated: statusCounts.vaccinated,
+            hospitalized: statusCounts.hospitalized,
+          };
+
+          // Update visualization
+          updateAgentMarkers(agents);
+          updateHospitalMarkers(hospitals);
+          updateStatistics(stats);
+          updateCharts(stats);
+
+          // Continue animation
+          animationId = requestAnimationFrame(() => {
+            setTimeout(animate, 100); // 10 FPS for visualization
+          });
+        } catch (error) {
+          console.error("Simulation error:", error);
+          pauseSimulation();
+          alert("Simulation error: " + error.message);
+        }
+      }
+
+      function updateAgentMarkers(agents) {
+        // Remove existing agent markers
+        agentMarkers.forEach((marker) => map.removeLayer(marker));
+        agentMarkers = [];
+
+        // Add new markers (sample for performance)
+        const sampleSize = Math.min(agents.length, 500); // Limit for performance
+        const step = Math.max(1, Math.floor(agents.length / sampleSize));
+
+        for (let i = 0; i < agents.length; i += step) {
+          const agent = agents[i];
+          const marker = L.circleMarker(
+            [agent.position.lat, agent.position.lng],
+            {
+              radius: 3,
+              fillColor: agent.color,
+              color: agent.color,
+              weight: 1,
+              opacity: 0.8,
+              fillOpacity: 0.6,
+            }
+          );
+
+          marker.bindPopup(`
+                    <strong>Agent ${agent.id}</strong><br>
+                    Status: ${agent.status}<br>
+                    Age: ${agent.age}<br>
+                    Location: ${agent.constituency}<br>
+                    ${agent.is_at_hospital ? "At Hospital" : ""}
+                `);
+
+          marker.addTo(map);
+          agentMarkers.push(marker);
+        }
+      }
+
+      function updateHospitalMarkers(hospitals) {
+        // Only create hospital markers once
+        if (hospitalMarkers.length === 0) {
+          hospitals.forEach((hospital) => {
+            const marker = L.marker(
+              [hospital.position.lat, hospital.position.lng],
+              {
+                icon: L.divIcon({
+                  html: "🏥",
+                  iconSize: [20, 20],
+                  className: "hospital-marker",
+                }),
+              }
+            );
+
+            marker.bindPopup(`
+                        <strong>${hospital.name}</strong><br>
+                        Capacity: ${hospital.capacity}<br>
+                        Current Patients: ${hospital.current_patients}<br>
+                        Utilization: ${(
+                          (hospital.current_patients / hospital.capacity) *
+                          100
+                        ).toFixed(1)}%
+                    `);
+
+            marker.addTo(map);
+            hospitalMarkers.push(marker);
+          });
+        } else {
+          // Update existing hospital popups
+          hospitalMarkers.forEach((marker, index) => {
+            const hospital = hospitals[index];
+            marker.getPopup().setContent(`
+                        <strong>${hospital.name}</strong><br>
+                        Capacity: ${hospital.capacity}<br>
+                        Current Patients: ${hospital.current_patients}<br>
+                        Utilization: ${(
+                          (hospital.current_patients / hospital.capacity) *
+                          100
+                        ).toFixed(1)}%
+                    `);
+          });
+        }
+      }
+
+      function updateStatistics(stats) {
+        document.getElementById("currentDay").textContent = stats.day;
+        document.getElementById("susceptibleCount").textContent =
+          stats.susceptible;
+        document.getElementById("infectedCount").textContent = stats.infected;
+        document.getElementById("recoveredCount").textContent = stats.recovered;
+        document.getElementById("deceasedCount").textContent = stats.deceased;
+        document.getElementById("vaccinatedCount").textContent =
+          stats.vaccinated;
+        document.getElementById("hospitalizedCount").textContent =
+          stats.hospitalized;
+      }
+
+      function updateCharts(stats) {
+        // Update epidemic chart
+        if (epidemicChart.data.labels.length > 100) {
+          epidemicChart.data.labels.shift();
+          epidemicChart.data.datasets.forEach((dataset) =>
+            dataset.data.shift()
+          );
+        }
+
+        epidemicChart.data.labels.push(stats.day);
+        epidemicChart.data.datasets[0].data.push(stats.susceptible);
+        epidemicChart.data.datasets[1].data.push(stats.infected);
+        epidemicChart.data.datasets[2].data.push(stats.recovered);
+        epidemicChart.data.datasets[3].data.push(stats.deceased);
+        epidemicChart.update("none");
+
+        // Update hospital chart would require hospital-specific data
+        // This is a simplified version
+        if (stats.day % 10 === 0) {
+          // Update every 10 days
+          hospitalChart.data.labels.push(`Day ${stats.day}`);
+          hospitalChart.data.datasets[0].data.push(stats.hospitalized);
+          hospitalChart.data.datasets[1].data.push(
+            Math.max(0, 1000 - stats.hospitalized)
+          ); // Simplified
+
+          if (hospitalChart.data.labels.length > 20) {
+            hospitalChart.data.labels.shift();
+            hospitalChart.data.datasets.forEach((dataset) =>
+              dataset.data.shift()
+            );
+          }
+          hospitalChart.update("none");
+        }
+      }
+
+      // Initialize when page loads
+      initApp().catch(console.error);
+    </script>
+  </body>
+</html>
